@@ -238,12 +238,12 @@ para que a documentação de uso não fique defasada.
 Os markdowns do artigo e do resumo usam `../figuras/...` porque estão em
 `docs/`. Com a nova profundidade, os links passam a ser:
 
-- `docs/artigo/en/artigo_2013_2024.md`: `../../figuras/...`
-- `docs/artigo/pt/artigo_2013_2024_pt.md`: `../../figuras/...`
-- `docs/artigo/abnt/artigo_2013_2024_abnt.md`: `../../figuras/...`
-- `docs/artigo/resumo/resumo_artigo_orientador.md`: `../../figuras/...`
-- `docs/arquivo/versoes_artigo/teste_estrutura/...`: `../../../figuras/...`
-- `docs/arquivo/versoes_artigo/teste_estrutura_abnt/...`: `../../../figuras/...`
+- `docs/artigo/en/artigo_2013_2024.md`: `../../../figuras/...`
+- `docs/artigo/pt/artigo_2013_2024_pt.md`: `../../../figuras/...`
+- `docs/artigo/abnt/artigo_2013_2024_abnt.md`: `../../../figuras/...`
+- `docs/artigo/resumo/resumo_artigo_orientador.md`: `../../../figuras/...`
+- `docs/arquivo/versoes_artigo/teste_estrutura/...`: `../../../../figuras/...`
+- `docs/arquivo/versoes_artigo/teste_estrutura_abnt/...`: `../../../../figuras/...`
 
 Os builders `build_artigo.py`, `build_artigo_abnt.py` e
 `build_resumo_artigo.py` resolvem imagens relativas ao diretório do markdown,
