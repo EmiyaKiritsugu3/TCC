@@ -35,18 +35,18 @@ universitárias (incl. SISBI/UFRN) trabalham com a edição vigente.
 
 Delta aplicado da 2024: crédito de figura/tabela própria como
 "Fonte: Elaboração própria" (antes "Fonte: elaborado pelo autor").
-Rascunho gerado em `docs/monografia_draft_abnt.docx` (+ PDF) via
+Rascunho gerado em `docs/arquivo/monografia_2006_2024/monografia_draft_abnt.docx` (+ PDF) via
 `scripts/build_docx.py`: A4, margens 3/2, Times 12, 1,5, justificado.
 Placeholders mantidos: ficha catalográfica (SISBI), folha de avaliação
 assinada, numeração do sumário (passe final no template do curso).
 
 ## Bloqueios externos (04/11/2026, QA final)
 
-- **PDF da monografia (`docs/monografia_final.pdf`):** depende do template
+- **PDF da monografia (`docs/arquivo/monografia_2006_2024/monografia_final.pdf`):** depende do template
   oficial do curso (UFRN/CERES-BSI, Resolução 001/2016-CSI). Nenhum modelo
   `.dotx`/`.ott` foi localizado no repositório; a conversão Markdown → DOCX
   sem o template arriscaria margens, capa e paginação fora da norma. Texto
-  vigente e fechado em `docs/monografia_v2.md`; gerar o DOCX/PDF final quando
+  vigente e fechado em `docs/arquivo/monografia_2006_2024/monografia_v2.md`; gerar o DOCX/PDF final quando
   o modelo for fornecido.
 - **Respostas do orientador (decisões 1–5):** ainda pendentes; texto mantém
   apenas o descritivo (sem Spearman) e as tags `[TODO-BANCA/SIGLAS/CBF/ORIENTADOR]`.
@@ -55,24 +55,24 @@ assinada, numeração do sumário (passe final no template do curso).
 ## Atualização 2026-11-12 22:33:33 — Sprint 1 (mass-ulw)
 
 **Comunicações preparadas/enviadas (tentativa):**
-- E-mail ao orientador (5 decisões + resumo + pedido de template): preparado em `docs/email_orientador_preparado.txt`. Tentativa via `mail` falhou (sem SMTP configurado) — precisa ser enviado manualmente.
-- E-mail ao autor do dataset (adaoduquesn@gmail.com, autorização escrita): preparado em `docs/email_autor_dataset_preparado.txt`. Tentativa via `mail` falhou — precisa ser enviado manualmente.
+- E-mail ao orientador (5 decisões + resumo + pedido de template): preparado em `docs/orientacao/emails/email_orientador_preparado.txt`. Tentativa via `mail` falhou (sem SMTP configurado) — precisa ser enviado manualmente.
+- E-mail ao autor do dataset (adaoduquesn@gmail.com, autorização escrita): preparado em `docs/orientacao/emails/email_autor_dataset_preparado.txt`. Tentativa via `mail` falhou — precisa ser enviado manualmente.
 
-**Evidências:** rascunhos em `docs/comunicacoes_pendentes.md`, notepad `/tmp/ulw-20261112-223203-09c557.md`.
+**Evidências:** rascunhos em `docs/orientacao/comunicacoes_pendentes.md`, notepad `/tmp/ulw-20261112-223203-09c557.md`.
 
 ## Bloqueadores remanescentes (Sprint 3)
 
 **Externos (aguardam resposta):**
-1. **5 decisões do orientador** (recorte/título, artefato SI, fonte+licença, Spearman, formato/avaliação) — e-mails preparados em `docs/email_orientador_preparado.txt` (envio manual necessário).
-2. **Autorização escrita do autor do dataset** (adaoduquesn@gmail.com) — email preparado em `docs/email_autor_dataset_preparado.txt` (envio manual necessário).
-3. **Template oficial UFRN/CERES-BSI + ficha catalográfica SISBI + folha de avaliação** — necessário para gerar `docs/monografia_final.pdf` (atualmente só existe `monografia_draft_abnt.pdf`).
+1. **5 decisões do orientador** (recorte/título, artefato SI, fonte+licença, Spearman, formato/avaliação) — e-mails preparados em `docs/orientacao/emails/email_orientador_preparado.txt` (envio manual necessário).
+2. **Autorização escrita do autor do dataset** (adaoduquesn@gmail.com) — email preparado em `docs/orientacao/emails/email_autor_dataset_preparado.txt` (envio manual necessário).
+3. **Template oficial UFRN/CERES-BSI + ficha catalográfica SISBI + folha de avaliação** — necessário para gerar `docs/arquivo/monografia_2006_2024/monografia_final.pdf` (atualmente só existe `monografia_draft_abnt.pdf`).
 
 **Internos (podem ser resolvidos):**
 - Membros da banca ([PENDENTE - ORIENTADOR]) — aguardar indicação.
 - Confronto CBF por amostra ([PENDENTE - ORIENTADOR]) — só se exigido.
 - Revisão Resumo/Abstract após decisões — depende das respostas.
 
-**Pronto para envio ao orientador agora:** `docs/monografia_v2.md`, `docs/resumo_orientador.md`, `docs/monografia_draft_abnt.pdf/.docx`, `apresentacao/apresentacao_tcc.pdf`, repositório em `main` com validações OK.
+**Pronto para envio ao orientador agora:** `docs/arquivo/monografia_2006_2024/monografia_v2.md`, `docs/arquivo/resumo_orientador.md`, `docs/arquivo/monografia_2006_2024/monografia_draft_abnt.pdf/.docx`, `apresentacao/apresentacao_tcc.pdf`, repositório em `main` com validações OK.
 
 
 ## Status final — Sprint 4 (mass-ulw) — 2026-11-12 22:35:54 (snapshot histórico)
@@ -84,9 +84,9 @@ assinada, numeração do sumário (passe final no template do curso).
 - `scripts/check_monografia.py` (PYTHONPATH=src): **AUDITORIA NUMÉRICA: tudo confere** ✓
 
 **Artefatos prontos para envio:**
-- `docs/monografia_v2.md` (5994 palavras corpo, figuras [1..8], tabelas atualizadas)
-- `docs/monografia_draft_abnt.pdf` (38 páginas, regenerado) / `docs/monografia_draft_abnt.docx`
-- `docs/resumo_orientador.md` (atualizado: 52 testes, variáveis contextuais)
+- `docs/arquivo/monografia_2006_2024/monografia_v2.md` (5994 palavras corpo, figuras [1..8], tabelas atualizadas)
+- `docs/arquivo/monografia_2006_2024/monografia_draft_abnt.pdf` (38 páginas, regenerado) / `docs/arquivo/monografia_2006_2024/monografia_draft_abnt.docx`
+- `docs/arquivo/resumo_orientador.md` (atualizado: 52 testes, variáveis contextuais)
 - `apresentacao/apresentacao_tcc.pdf`
 - Repositório `main` com histórico limpo
 
@@ -99,7 +99,7 @@ assinada, numeração do sumário (passe final no template do curso).
 - [ ] Respostas às 5 decisões
 - [ ] Template oficial + ficha SISBI + folha de avaliação
 - [ ] Autorização escrita do autor do dataset (se necessário manter base processada)
-- [ ] `docs/monografia_final.pdf` gerado no template
+- [ ] `docs/arquivo/monografia_2006_2024/monografia_final.pdf` gerado no template
 
 ## Atualização 2026-11-19 — análise de contexto (caminho B)
 
@@ -132,12 +132,12 @@ análise exploratória no depósito. Nada foi classificado como causal.
 - **Monografia v3:** Tabelas 1–10, Figuras 1–12, com a seção 5.6 de público e
   arbitragem (6.618 registros de público, 6.821 jogos com árbitro, 177 árbitros
   após normalização de nomes).
-- **Auditoria de dados:** 150 verificações, 0 falhas (`docs/auditoria_dados.md`);
+- **Auditoria de dados:** 150 verificações, 0 falhas (`docs/dados/auditoria_dados.md`);
   SHA-256 do bruto, reconstrução byte a byte, junção 7.121/7.219, validação
   2.659/2.660 e 19/19 campeões.
 - **Deck:** 14 slides (`apresentacao/apresentacao_tcc.pptx/.pdf`), com mudança de
   nível, contexto, matriz, público/arbitragem e anexo.
-- **Resumo do orientador** atualizado em `docs/resumo_orientador.md`.
+- **Resumo do orientador** atualizado em `docs/arquivo/resumo_orientador.md`.
 
 Pendências externas seguem: 5 decisões, autorização escrita do autor do dataset,
 template oficial UFRN/CERES-BSI + ficha SISBI + folha de avaliação e banca.
@@ -162,11 +162,11 @@ aberta `BrazilianFootball/Data` (MIT). A PR #5 foi mergeada na `main`
 
 | Arquivo | Conteúdo | Páginas |
 |---|---|---:|
-| `docs/artigo_2013_2024.pdf` | artigo em inglês | 9 |
-| `docs/artigo_2013_2024_pt.pdf` | artigo em português | 10 |
-| `docs/artigo_2013_2024_abnt.pdf` | artigo em ABNT (NBR 6022/6023) | 16 |
-| `docs/artigo_2013_2024_abnt_completo.pdf` | capa + folha de rosto + avaliação + artigo | 19 |
-| `docs/resumo_artigo_orientador.pdf` | resumo para o orientador | 2 |
+| `docs/artigo/en/artigo_2013_2024.pdf` | artigo em inglês | 9 |
+| `docs/artigo/pt/artigo_2013_2024_pt.pdf` | artigo em português | 10 |
+| `docs/artigo/abnt/artigo_2013_2024_abnt.pdf` | artigo em ABNT (NBR 6022/6023) | 16 |
+| `docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf` | capa + folha de rosto + avaliação + artigo | 19 |
+| `docs/artigo/resumo/resumo_artigo_orientador.pdf` | resumo para o orientador | 2 |
 
 **Resultados principais:** Pollard 63,0% (IC 95% 61,7–64,3); queda de 65,0%
 (2013–2018) para 61,0% (2019–2024), diferença de 4,0 p.p. (IC 0,9–6,6), quebra

@@ -27,19 +27,19 @@ Resultados principais:
   verificações e 0 falhas.
 
 Entregáveis:
-- docs/artigo_2013_2024.pdf — artigo em inglês (9 p.)
-- docs/artigo_2013_2024_pt.pdf — artigo em português (10 p.)
-- docs/artigo_2013_2024_abnt.pdf — artigo em ABNT (16 p.)
-- docs/artigo_2013_2024_abnt_completo.pdf — capa, folha de rosto, avaliação e
+- docs/artigo/en/artigo_2013_2024.pdf — artigo em inglês (9 p.)
+- docs/artigo/pt/artigo_2013_2024_pt.pdf — artigo em português (10 p.)
+- docs/artigo/abnt/artigo_2013_2024_abnt.pdf — artigo em ABNT (16 p.)
+- docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf — capa, folha de rosto, avaliação e
   artigo (19 p.; o artigo começa na página 4)
-- docs/resumo_artigo_orientador.pdf — resumo para o senhor (2 p.)
+- docs/artigo/resumo/resumo_artigo_orientador.pdf — resumo para o senhor (2 p.)
 
 Links:
 - Repositório: https://github.com/EmiyaKiritsugu3/TCC
-- Artigo em inglês: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo_2013_2024.pdf
-- Artigo em português: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo_2013_2024_pt.pdf
-- Pacote ABNT completo: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo_2013_2024_abnt_completo.pdf
-- Resumo: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/resumo_artigo_orientador.pdf
+- Artigo em inglês: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/en/artigo_2013_2024.pdf
+- Artigo em português: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/pt/artigo_2013_2024_pt.pdf
+- Pacote ABNT completo: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf
+- Resumo: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/resumo/resumo_artigo_orientador.pdf
 
 Preciso das suas decisões para fechar o depósito:
 
