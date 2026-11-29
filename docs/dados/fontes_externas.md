@@ -74,7 +74,7 @@ oferece cartões amarelos e vermelhos por partida da Série A de 2013 a 2025,
 extraídos dos borderôs da CBF. A estrutura é JSON, com listas de cartões por
 jogo; a cobertura é de 380 jogos por temporada (2016: 379). Para o TCC,
 usamos 2013–2024 e mantemos os arquivos brutos locais; a análise está em
-`docs/analise_cartoes.md`.
+`docs/dados/analise_cartoes.md`.
 
 ## 3. FBref 2024
 
@@ -117,7 +117,7 @@ público deve ser tratado como **proxy**, não como medida exata.
 ## 6. Resultados da base limpa
 
 A análise final, com a limpeza de 2008 e o complemento do FBref em 2024,
-está em **`docs/analise_publico_arbitragem.md`**. Resumo:
+está em **`docs/dados/analise_publico_arbitragem.md`**. Resumo:
 
 | Relação | Spearman | n |
 |---|---:|---:|
@@ -154,7 +154,7 @@ discricionárias completas.
 - **2020–2021**: zeros são reais (portões fechados/parciais), não missing.
 - **2024**: completado com o FBref; 4 jogos ficaram sem público e 18 sem árbitro.
 - **Faltas**: só 2018+, e com lacunas; não serve para a série toda.
-- **Cartões**: a Base dos Dados não tem; usar BrazilianFootball/Data (2013–2024, MIT) ou as súmulas da CBF. Ver `docs/analise_cartoes.md`.
+- **Cartões**: a Base dos Dados não tem; usar BrazilianFootball/Data (2013–2024, MIT) ou as súmulas da CBF. Ver `docs/dados/analise_cartoes.md`.
 - **Arbitragem**: nomes precisam de normalização; um mesmo árbitro pode
   aparecer com grafias diferentes.
 - **Público**: critérios podem variar (pagante vs. total); validar por amostra

@@ -2,7 +2,7 @@
 
 Base limpa gerada por `scripts/build_processed.py` a partir de
 `data/raw/campeonato-brasileiro-full.csv` (ver `data/raw/FONTE.md` e
-`docs/auditoria_fase1.md`). Uma linha por partida válida, Série A 2006–2024.
+`docs/dados/auditoria_fase1.md`). Uma linha por partida válida, Série A 2006–2024.
 
 | Coluna | Tipo | Obrigatório | Descrição |
 |---|---|---:|---|

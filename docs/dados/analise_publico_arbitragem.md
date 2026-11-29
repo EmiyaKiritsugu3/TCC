@@ -8,7 +8,7 @@ clube e composição de confrontos?
 Este relatório é técnico e exploratório. Nada aqui afirma causalidade.
 Os scripts que geram os números estão em `scripts/build_external.py` e
 `scripts/analyze_external.py`; a origem das fontes está em
-`docs/fontes_externas.md`.
+`docs/dados/fontes_externas.md`.
 
 ## 1. Base final
 

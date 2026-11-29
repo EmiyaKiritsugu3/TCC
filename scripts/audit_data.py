@@ -370,7 +370,7 @@ check("arbitragem: 1 árbitro fora de ±2 DP", int((z.abs() > 2).sum()) == 1,
       str(int((z.abs() > 2).sum())))
 
 # ---------------------------------------------------------------- documentação
-report = (RAIZ / "docs/analise_publico_arbitragem.md").read_text()
+report = (RAIZ / "docs" / "dados" / "analise_publico_arbitragem.md").read_text()
 for trecho in ["27.331", "26.582", "6.618", "6.821", "177", "50", "598",
                "43,1", "59,4", "0,786", "0,043", "60,2", "60,6"]:
     check(f"relatório contém {trecho}", trecho in report)

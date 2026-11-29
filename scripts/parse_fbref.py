@@ -6,7 +6,7 @@ O JSON de entrada é uma lista de objetos com as colunas da tabela
 round, day, date, time, home, score, away, attendance, venue, referee.
 
 Como o FBref fica atrás de Cloudflare, a extração é feita no navegador
-(ver docs/fontes_externas.md) e este script apenas normaliza o resultado.
+(ver docs/dados/fontes_externas.md) e este script apenas normaliza o resultado.
 """
 from __future__ import annotations
 

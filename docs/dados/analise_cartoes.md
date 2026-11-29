@@ -78,5 +78,5 @@ PYTHONPATH=src python3 scripts/analyze_cards.py
 
 Para os cartões por falta, rode com
 `--contexto data/external/context_clean.csv`; o arquivo exige o pipeline
-externo descrito em `docs/fontes_externas.md`. Sem a flag, a análise
+externo descrito em `docs/dados/fontes_externas.md`. Sem a flag, a análise
 principal roda e a seção de faltas é omitida.

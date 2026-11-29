@@ -5,7 +5,7 @@ Saídas:
   figuras/fig13_cartoes.png
   figuras/tab_cartoes.csv
   data/external/cards/cards_summary.json
-  docs/analise_cartoes.md (tabelas e leitura)
+  docs/dados/analise_cartoes.md (tabelas e leitura)
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ FIG = RAIZ / "figuras"
 RESUMO = RAIZ / "data" / "external" / "cards" / "cards_summary.json"
 TABELA = FIG / "tab_cartoes.csv"
 FIGURA = FIG / "fig13_cartoes.png"
-RELATORIO = RAIZ / "docs" / "analise_cartoes.md"
+RELATORIO = RAIZ / "docs" / "dados" / "analise_cartoes.md"
 
 AZUL, CINZA, VERMELHO = "#1f77b4", "#7f7f7f", "#d62728"
 
@@ -360,7 +360,7 @@ def _relatorio(tab: pd.DataFrame, did: dict, did_comum: dict,
         "",
         "Para os cartões por falta, rode com",
         "`--contexto data/external/context_clean.csv`; o arquivo exige o pipeline",
-        "externo descrito em `docs/fontes_externas.md`. Sem a flag, a análise",
+        "externo descrito em `docs/dados/fontes_externas.md`. Sem a flag, a análise",
         "principal roda e a seção de faltas é omitida.",
     ]
     return "\n".join(linhas) + "\n"
