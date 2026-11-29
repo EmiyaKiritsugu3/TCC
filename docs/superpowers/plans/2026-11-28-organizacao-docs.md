@@ -876,6 +876,7 @@ Em `.github/workflows/ci.yml`, depois do passo de smoke tests e antes dos testes
 ```bash
 python3 scripts/check_docs_layout.py
 grep -RIn --exclude-dir=.git --exclude-dir=.venv --exclude-dir=node_modules \
+  --exclude=check_docs_layout.py \
   -E 'docs/(artigo_2013_2024|resumo_artigo_orientador|monografia_v2|analise_cartoes|decisoes_orientador|guia_estudo_banca)' \
   scripts tests .github README.md AGENTS.md app.py data/external docs/artigo docs/defesa docs/dados docs/orientacao || true
 ```
@@ -885,7 +886,7 @@ Expected: checker `OK`; grep sem saída.
 - [ ] **Step 7: Commitar**
 
 ```bash
-git add docs/README.md README.md AGENTS.md app.py data/external/README.md .github/workflows/ci.yml
+git add docs/README.md README.md app.py data/external/README.md .github/workflows/ci.yml
 git commit -m "docs: atualiza indices e referencias"
 ```
 

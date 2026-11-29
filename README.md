@@ -169,5 +169,5 @@ python3 scripts/audit_data.py
 - `scripts/bootstrap.py`, `scripts/build_processed.py`, `scripts/analyze_context.py`, `scripts/audit_data.py`, `scripts/check_monografia.py`, `scripts/build_deck.py`
 - `tests/` — testes rápidos com fixtures em `tests/data/`; testes com o CSV real levam o marker `integration`
 - `.github/workflows/ci.yml` — cadeia de validação (instalação, base, testes, validações, auditoria)
-- `docs/README.md` — índice da documentação (artigo, defesa, dados, orientação e legado)
+- [`docs/README.md`](docs/README.md) — índice da documentação (artigo, defesa, dados, orientação e legado)
 - `docs/dados/auditoria_fase1.md`, `docs/dados/data_dictionary.md`

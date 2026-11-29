@@ -162,7 +162,7 @@ Interpretação:
 - `exp(δ) − 1 = −12,0%`: o multiplicador de gols do mandante caiu 12,0%.
 - O prêmio em pontos percentuais caiu **18,8 p.p.** (56,5 − 37,7), uma redução relativa de **33,3%**.
 
-**Cuidado:** 12,0% é a queda do **multiplicador**, não do total de gols. O total de gols pode até subir; o que cai é a diferença casa−fora.
+**Cuidado:** 12,0% é a queda do **multiplicador** de gols do mandante, não uma queda de 12,0% no total de gols nem na diferença absoluta casa−fora. O total de gols pode até subir; a diferença absoluta depende também do nível das taxas esperadas.
 
 ### 3.5 Estimação
 
@@ -237,7 +237,7 @@ D_ijt = β_0 + β_1·Post_t + α_i + α_j + ε_ijt
 - `D_ijt`: diferença de cartões amarelos casa−fora.
 - `Post_t = 1` para 2020.
 - `α_i`, `α_j`: efeitos fixos de mandante e visitante.
-- `β_1`: diferença-em-diferenças; compara a mudança de 2019 para 2020 com o que teria acontecido sem tratamento.
+- `β_1`: coeficiente de diferença-em-diferenças; mede a mudança adicional da diferença casa−fora em 2020, relativamente à mudança de 2019, sob a hipótese de tendências paralelas. A leitura causal exige essa hipótese, que não é testada aqui.
 
 ### Resultado
 
