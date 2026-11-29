@@ -39,8 +39,8 @@
 
 ## Apêndices sugeridos
 
-- A: `docs/data_dictionary.md` (dicionário de dados).
-- B: `docs/auditoria_fase1.md` + `quality_report.json` (qualidade dos dados).
-- C: `docs/validacao_cruzada.md` + `docs/validacao_campeoes.md` (validações:
+- A: `docs/dados/data_dictionary.md` (dicionário de dados).
+- B: `docs/dados/auditoria_fase1.md` + `quality_report.json` (qualidade dos dados).
+- C: `docs/dados/validacao_cruzada.md` + `docs/dados/validacao_campeoes.md` (validações:
   99,96% vs OpenFootball; 19/19 campeões).
 - D: Casos de teste (`tests/`) e instruções de execução (`README.md`).

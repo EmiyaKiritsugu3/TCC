@@ -16,7 +16,7 @@
 ## 3. Metodologia
 - Classificação (§9.1): aplicada, quantitativa, exploratória-descritiva, dados secundários.
 - Fonte primária + plano B + commit/data de acesso (`data/raw/FONTE.md`).
-- Validação cruzada OpenFootball CC0 2018–2024: 99,96% (`docs/validacao_cruzada.md`).
+- Validação cruzada OpenFootball CC0 2018–2024: 99,96% (`docs/dados/validacao_cruzada.md`).
 - Critérios de inclusão/exclusão (§9.3); regras de limpeza (§15); casos 2016 e 2020.
 - Fórmulas (§10). [TODO: amostra de confronto CBF, se o orientador exigir]
 
@@ -37,6 +37,6 @@
 
 ## 7. Referências + Apêndices
 - 6 iniciais na spec §22 (confirmar dados bibliográficos). [TODO: norma do curso]
-- Apêndices: `docs/data_dictionary.md`, casos de teste, instruções (`README.md`).
+- Apêndices: `docs/dados/data_dictionary.md`, casos de teste, instruções (`README.md`).
 
-**Pós-orientador:** aplicar as 5 decisões de `docs/resumo_orientador.md` aqui antes de redigir.
+**Pós-orientador:** aplicar as 5 decisões de `docs/arquivo/resumo_orientador.md` aqui antes de redigir.

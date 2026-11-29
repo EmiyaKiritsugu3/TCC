@@ -19,7 +19,7 @@ e índice de Pollard por temporada e por equipe. Sem previsão, sem IA, sem apos
 - Pipeline reproduzível + **117 testes automatizados** passando (106 rápidos + 11 de integração).
 - **Monografia v3 atualizada** (20/11/2026): Tabelas 1–11, Figuras 1–13, §5.6 de
   público/arbitragem e §5.7 de cartões; auditor numérico confere todos os números citados.
-- **Auditoria de dados:** 150 verificações, 0 falhas (`docs/auditoria_dados.md`);
+- **Auditoria de dados:** 150 verificações, 0 falhas (`docs/dados/auditoria_dados.md`);
   SHA-256 do bruto, reconstrução byte a byte, unicidade e cobertura conferidos.
 - **Validação cruzada:** OpenFootball (CC0) em 2018–2024 → **2.659/2.660**
   partidas idênticas, zero divergências de placar; **19/19 campeões** recalculados.
@@ -95,12 +95,12 @@ Tudo descritivo, sem leitura causal, pendente de validação do orientador.
 
 ## 6. Pronto para envio
 
-- `docs/monografia_v2.md` — texto vigente (v3).
-- `docs/monografia_draft_abnt.docx` e `.pdf` — rascunho formatado (NBR 14724:2024).
+- `docs/arquivo/monografia_2006_2024/monografia_v2.md` — texto vigente (v3).
+- `docs/arquivo/monografia_2006_2024/monografia_draft_abnt.docx` e `.pdf` — rascunho formatado (NBR 14724:2024).
 - `apresentacao/apresentacao_tcc.pptx` e `.pdf` — **16 slides** (inclui mudança de
   nível, contexto, matriz, público/arbitragem, cartões e anexo).
-- `docs/resumo_orientador.md` — este resumo.
-- `docs/auditoria_dados.md` — auditoria de dados (150 verificações).
+- `docs/arquivo/resumo_orientador.md` — este resumo.
+- `docs/dados/auditoria_dados.md` — auditoria de dados (150 verificações).
 - Repositório `main` com CI verde e PR #2 mergeada.
 
 Pendências externas: 5 decisões do orientador; autorização escrita do autor do

@@ -8,7 +8,7 @@
 > está marcado com a tag [PENDENTE - ORIENTADOR]. Na conversão para o template: Times New Roman ou Arial 12,
 > espaçamento 1,5, margens 3 cm esq. / 2 cm dir., A4. Ficha catalográfica é emitida
 > pela SISBI no depósito da BDM (não incluir por conta própria). Pós-orientador:
-> aplicar as 5 decisões de `docs/resumo_orientador.md` (departamento da capa já
+> aplicar as 5 decisões de `docs/arquivo/resumo_orientador.md` (departamento da capa já
 > confirmado: DCT).
 > **Versão 3:** acrescenta a análise de contexto (viagem, clássico, estádio,
 > descanso, força e era), intervalos de confiança anuais e a mudança de nível
@@ -739,7 +739,7 @@ STREAMLIT. *Documentação oficial*. Acesso em: 4 nov. 2026. https://docs.stream
 
 ## APÊNDICE A — Dicionário de dados
 
-Base limpa `data/processed/matches_processed.csv`, gerada por `scripts/build_processed.py` a partir de `data/raw/campeonato-brasileiro-full.csv` (ver `data/raw/FONTE.md` e `docs/auditoria_fase1.md`). Uma linha por partida válida, Série A 2006–2024.
+Base limpa `data/processed/matches_processed.csv`, gerada por `scripts/build_processed.py` a partir de `data/raw/campeonato-brasileiro-full.csv` (ver `data/raw/FONTE.md` e `docs/dados/auditoria_fase1.md`). Uma linha por partida válida, Série A 2006–2024.
 
 | Coluna | Tipo | Obrigatório | Descrição |
 |---|---|---:|---|
@@ -763,13 +763,13 @@ Casos conhecidos: **2016:** 379 partidas (falta Chapecoense × Atlético-MG, rod
 
 ## APÊNDICE B — Relatório de qualidade da base
 
-Auditoria da base bruta (`docs/auditoria_fase1.md`, script `scripts/audit_fase1.py`, somente leitura): 8.785 linhas lidas (2003–2025); zero datas não interpretáveis, zero placares ausentes no recorte, zero gols negativos, zero duplicatas, zero divergências entre o campo `vencedor` e o recálculo pelo placar.
+Auditoria da base bruta (`docs/dados/auditoria_fase1.md`, script `scripts/audit_fase1.py`, somente leitura): 8.785 linhas lidas (2003–2025); zero datas não interpretáveis, zero placares ausentes no recorte, zero gols negativos, zero duplicatas, zero divergências entre o campo `vencedor` e o recálculo pelo placar.
 
 Pipeline de limpeza (`src/clean_data.py`, via `scripts/build_processed.py`): **8.785 lidas, 1.566 excluídas** (`fora_do_recorde_2006_2024`), **7.219 mantidas**. Cobertura por temporada: 380 em todas, exceto **2016 com 379** (`seasons_below_expected: {2016: 1}` — Chapecoense × Atlético-MG cancelada). Temporada 2020 de 2020-08-08 a 2021-02-25, atribuída por intervalo, não por ano civil.
 
-Base externa (seção 5.6): **6.618 partidas com registro de público** (91,7%; 96,8% em 2007–2024) e **6.821 com árbitro** (94,5%). 2006 não tem público; 2008 tem 217 zeros tratados como falha de registro; 2020 tem 380 zeros reais e 2021, 218; 2024 foi completado pelo FBref (376/380). O relatório completo, com regras e limitações, está em `docs/analise_publico_arbitragem.md`.
+Base externa (seção 5.6): **6.618 partidas com registro de público** (91,7%; 96,8% em 2007–2024) e **6.821 com árbitro** (94,5%). 2006 não tem público; 2008 tem 217 zeros tratados como falha de registro; 2020 tem 380 zeros reais e 2021, 218; 2024 foi completado pelo FBref (376/380). O relatório completo, com regras e limitações, está em `docs/dados/analise_publico_arbitragem.md`.
 
-Cartões (seção 5.7): **4.559 partidas de 2013–2024** (100% das elegíveis), com **1 cartão não atribuído** em 2022; 2006–2012 não têm cartões nessa fonte. A junção usa data, equipes e placar, com fallback para jogos remarcados; a data canônica é a da base do TCC. O relatório está em `docs/analise_cartoes.md`.
+Cartões (seção 5.7): **4.559 partidas de 2013–2024** (100% das elegíveis), com **1 cartão não atribuído** em 2022; 2006–2012 não têm cartões nessa fonte. A junção usa data, equipes e placar, com fallback para jogos remarcados; a data canônica é a da base do TCC. O relatório está em `docs/dados/analise_cartoes.md`.
 
 ## APÊNDICE C — Validações executadas
 

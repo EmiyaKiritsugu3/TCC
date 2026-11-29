@@ -2,7 +2,7 @@
 """Gera o rascunho DOCX da monografia com estilos próximos à ABNT.
 
 Uso: .venv/bin/python scripts/build_docx.py
-Saída: docs/monografia_draft_abnt.docx
+Saída: docs/arquivo/monografia_2006_2024/monografia_draft_abnt.docx
 
 Formato aplicado (NBR 14724:2024 + Resolução 001/2016-CSI):
 - A4, margens 3 cm (sup/esq) e 2 cm (inf/dir);
@@ -27,8 +27,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 RAIZ = Path(__file__).resolve().parent.parent
-ENTRADA = RAIZ / "docs" / "monografia_v2.md"
-SAIDA = RAIZ / "docs" / "monografia_draft_abnt.docx"
+ENTRADA = RAIZ / "docs" / "arquivo" / "monografia_2006_2024" / "monografia_v2.md"
+SAIDA = RAIZ / "docs" / "arquivo" / "monografia_2006_2024" / "monografia_draft_abnt.docx"
 
 PRE_CENTRALIZAR = ("CAPA", "FOLHA DE ROSTO", "FOLHA DE AVALIAÇÃO",
                    "LISTA DE FIGURAS", "LISTA DE TABELAS", "LISTA DE SIGLAS")
@@ -250,6 +250,7 @@ def main() -> None:
     _configurar_pagina(doc)
     _renderizar(doc, linhas)
     rodape_numerado(doc)
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
     doc.save(SAIDA)
     print(f"gravado em: {SAIDA} ({SAIDA.stat().st_size} bytes)")
 

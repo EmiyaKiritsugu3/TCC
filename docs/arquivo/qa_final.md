@@ -65,13 +65,13 @@
 - Busca por restos obsoletos (`12 testes`, `Doze testes`, `0 pts`, `55 pts`, `108 pts`): só ocorre em `docs/arquivo/cap4_rascunho.md` (rascunho histórico arquivado, substituído pela monografia vigente).
 - Números principais preservados: 7.219 partidas; 49,0% / 26,8% / 24,1%; 1,49 × 1,00; Pollard 63,66%; anual 58,2%–69,5%; Flamengo 2019 53/37/90/38.
 
-## 4. Monografia (`docs/monografia_v2.md`)
+## 4. Monografia (`docs/arquivo/monografia_2006_2024/monografia_v2.md`)
 
 - Primeira citação das figuras em ordem: [1, 2, 3, 4, 5, 6, 7, 8].
 - Tabela 1 com 19 linhas (2006–2024); Tabelas 2–4 criadas; Lista de Tabelas atualizada.
 - Só resta a tag `[PENDENTE - ORIENTADOR]` (bloqueios externos).
 - Corpo: 6.098 palavras (meta proativa ≥ 5.500).
-- PDF final pendente do template UFRN — bloqueio registrado em `docs/decisoes_orientador.md`.
+- PDF final pendente do template UFRN — bloqueio registrado em `docs/orientacao/decisoes_orientador.md`.
 
 ## 5. Deck e PDF (`apresentacao/`)
 
@@ -84,7 +84,7 @@
 
 - `apresentacao/apresentacao_tcc.pdf` (14 p.)
 - `apresentacao/apresentacao_tcc.pptx` (14 slides)
-- `docs/monografia_final.pdf` — pendente (template do curso)
+- `docs/arquivo/monografia_2006_2024/monografia_final.pdf` — pendente (template do curso)
 
 ## 6. Artigo final 2013–2024 (2026-11-21)
 
@@ -101,4 +101,4 @@
   concluiu sem novos achados.
 - **Pendências externas:** template UFRN/CERES-BSI, ficha SISBI, dados da banca
   (nomes, titulação, instituição, data e nota) e as 5 decisões do orientador
-  registradas em `docs/decisoes_orientador.md`.
+  registradas em `docs/orientacao/decisoes_orientador.md`.
