@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Gera o resumo de artigo para o orientador em DOCX e PDF.
 
-Entrada: docs/resumo_artigo_orientador.md
-Saídas: docs/resumo_artigo_orientador.docx e .pdf
+Entrada: docs/artigo/resumo/resumo_artigo_orientador.md
+Saídas: docs/artigo/resumo/resumo_artigo_orientador.docx e .pdf
 
 O PDF depende do LibreOffice:
-  libreoffice --headless --convert-to pdf --outdir docs \
-      docs/resumo_artigo_orientador.docx
+  libreoffice --headless --convert-to pdf --outdir docs/artigo/resumo \
+      docs/artigo/resumo/resumo_artigo_orientador.docx
 """
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 RAIZ = Path(__file__).resolve().parent.parent
-ENTRADA = RAIZ / "docs" / "resumo_artigo_orientador.md"
-SAIDA = RAIZ / "docs" / "resumo_artigo_orientador.docx"
+ENTRADA = RAIZ / "docs" / "artigo" / "resumo" / "resumo_artigo_orientador.md"
+SAIDA = RAIZ / "docs" / "artigo" / "resumo" / "resumo_artigo_orientador.docx"
 VERDE = RGBColor(0x14, 0x53, 0x2D)
 CINZA = RGBColor(0x55, 0x55, 0x55)
 
@@ -174,6 +174,7 @@ def main() -> None:
     doc.core_properties.author = "José Inamar de Medeiros Júnior"
     _renderizar(doc, linhas)
     _rodape(doc)
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
     doc.save(SAIDA)
     print(f"gravado em: {SAIDA}")
     subprocess.run(

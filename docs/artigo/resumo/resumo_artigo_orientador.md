@@ -22,11 +22,11 @@ Qual foi a magnitude da vantagem de jogar em casa no Campeonato Brasileiro Séri
 
 6. **Cartões e pênaltis.** Em 2019, o mandante recebia 0,18 amarelo a menos que o visitante; em 2020, a diferença passou a +0,11. Com efeitos fixos de equipe, a mudança é **+0,35** (IC 95% −0,03 a +0,72), ainda imprecisa. Pênaltis convertidos no piloto 2019–2020 (n = 760): **+0,05** por jogo (IC 95% −0,06 a +0,15), sem mudança detectável; a fonte não registra pênaltis perdidos.
 
-![Figura 1 — Índice de Pollard por temporada, com intervalo de 95% e mudança de nível em 2019 (2013–2024).](../figuras/artigo_serie_pollard.png)
+![Figura 1 — Índice de Pollard por temporada, com intervalo de 95% e mudança de nível em 2019 (2013–2024).](../../../figuras/artigo_serie_pollard.png)
 
-![Figura 2 — Público médio versus vantagem de casa e versus pontos por equipe-temporada (2013–2024).](../figuras/artigo_publico_ha.png)
+![Figura 2 — Público médio versus vantagem de casa e versus pontos por equipe-temporada (2013–2024).](../../../figuras/artigo_publico_ha.png)
 
-![Figura 3 — Diferença de cartões amarelos casa−fora por temporada, com intervalo descritivo de 95%.](../figuras/fig13_cartoes.png)
+![Figura 3 — Diferença de cartões amarelos casa−fora por temporada, com intervalo descritivo de 95%.](../../../figuras/fig13_cartoes.png)
 
 ## O que mudou em relação à proposta
 
@@ -38,11 +38,11 @@ Qual foi a magnitude da vantagem de jogar em casa no Campeonato Brasileiro Séri
 
 | Arquivo | Conteúdo | Páginas |
 |---|---|---:|
-| `docs/artigo_2013_2024.pdf` | artigo em inglês | 9 |
-| `docs/artigo_2013_2024_pt.pdf` | artigo em português | 10 |
-| `docs/artigo_2013_2024_abnt.pdf` | artigo em ABNT (NBR 6022/6023) | 16 |
-| `docs/artigo_2013_2024_abnt_completo.pdf` | capa + folha de rosto + avaliação + artigo | 19 |
-| `docs/resumo_artigo_orientador.pdf` | este resumo | 2 |
+| `docs/artigo/en/artigo_2013_2024.pdf` | artigo em inglês | 9 |
+| `docs/artigo/pt/artigo_2013_2024_pt.pdf` | artigo em português | 10 |
+| `docs/artigo/abnt/artigo_2013_2024_abnt.pdf` | artigo em ABNT (NBR 6022/6023) | 16 |
+| `docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf` | capa + folha de rosto + avaliação + artigo | 19 |
+| `docs/artigo/resumo/resumo_artigo_orientador.pdf` | este resumo | 2 |
 
 O pacote ABNT começa o artigo na página 4; a capa, a folha de rosto e a folha de avaliação estão nas páginas 1–3. Os placeholders de nome, titulação, instituição, data e nota da banca continuam explícitos para preenchimento posterior. O código, as tabelas derivadas e as figuras estão no repositório; a base bruta da CBF não é redistribuída.
 
