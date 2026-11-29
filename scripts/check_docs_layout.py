@@ -5,6 +5,7 @@ Uso: .venv/bin/python scripts/check_docs_layout.py
 """
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -69,21 +70,81 @@ ANTIGOS = [
     "docs/resumo_orientador",
     "docs/apresentacao_roteiro",
     "docs/qa_final",
+    "docs/arquivo/cap1_rascunho.md",
+    "docs/arquivo/cap2_rascunho.md",
+    "docs/arquivo/cap3_rascunho.md",
+    "docs/arquivo/cap4_rascunho.md",
+    "docs/arquivo/cap5_rascunho.md",
+    "docs/arquivo/cap6_rascunho.md",
+    "docs/arquivo/cap7_rascunho.md",
+    "docs/arquivo/monografia_esqueleto.md",
+    "docs/arquivo/referencial_fichamentos.md",
 ]
 
 BUILDERS = {
-    "scripts/build_artigo.py": ["docs", "artigo", "en"],
-    "scripts/build_artigo_abnt.py": ["docs", "artigo", "abnt"],
-    "scripts/build_capa_artigo.py": ["docs", ".build"],
-    "scripts/build_resumo_artigo.py": ["docs", "artigo", "resumo"],
-    "scripts/build_guia_banca.py": ["docs", "defesa"],
-    "scripts/build_docx.py": ["docs", "arquivo", "monografia_2006_2024"],
-    "scripts/check_monografia.py": ["docs", "arquivo", "monografia_2006_2024"],
+    "scripts/build_artigo.py": {
+        "ENTRADA_EN": ("docs", "artigo", "en"),
+        "SAIDA_EN": ("docs", "artigo", "en"),
+        "ENTRADA_PT": ("docs", "artigo", "pt"),
+        "SAIDA_PT": ("docs", "artigo", "pt"),
+    },
+    "scripts/build_artigo_abnt.py": {
+        "ENTRADA": ("docs", "artigo", "abnt"),
+        "SAIDA": ("docs", "artigo", "abnt"),
+        "SAIDA_P4": ("docs", ".build"),
+    },
+    "scripts/build_capa_artigo.py": {
+        "SAIDA": ("docs", "artigo", "abnt"),
+        "ARTIGO": ("docs", ".build"),
+        "COMPLETO": ("docs", "artigo", "abnt"),
+    },
+    "scripts/build_resumo_artigo.py": {
+        "ENTRADA": ("docs", "artigo", "resumo"),
+        "SAIDA": ("docs", "artigo", "resumo"),
+    },
+    "scripts/build_guia_banca.py": {
+        "ENTRADA": ("docs", "defesa"),
+        "SAIDA": ("docs", "defesa"),
+    },
+    "scripts/build_docx.py": {
+        "ENTRADA": ("docs", "arquivo", "monografia_2006_2024"),
+        "SAIDA": ("docs", "arquivo", "monografia_2006_2024"),
+    },
 }
 
+TEXTOS = {
+    "scripts/check_monografia.py": (
+        "default=RAIZ",
+        ("docs", "arquivo", "monografia_2006_2024", "monografia_v2.md"),
+    ),
+}
 
-def cita_componentes(texto: str, partes: list[str]) -> bool:
-    """Confere a sequência de componentes literais usada nos builders."""
+ERROS: list[str] = []
+
+
+def confere(cond: bool, mensagem: str) -> None:
+    if not cond:
+        ERROS.append(mensagem)
+
+
+def componentes_expr(node: ast.AST) -> list[str]:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [node.value]
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        return componentes_expr(node.left) + componentes_expr(node.right)
+    return []
+
+
+def componentes_atribuicao(arvore: ast.AST, nome: str) -> list[str]:
+    for node in ast.walk(arvore):
+        if isinstance(node, ast.Assign):
+            for alvo in node.targets:
+                if isinstance(alvo, ast.Name) and alvo.id == nome:
+                    return componentes_expr(node.value)
+    return []
+
+
+def cita_componentes(texto: str, partes: tuple[str, ...]) -> bool:
     pos = 0
     for parte in partes:
         alvo = f'"{parte}"'
@@ -93,12 +154,12 @@ def cita_componentes(texto: str, partes: list[str]) -> bool:
         pos = idx + len(alvo)
     return True
 
-ERROS: list[str] = []
 
-
-def confere(cond: bool, mensagem: str) -> None:
-    if not cond:
-        ERROS.append(mensagem)
+def cita_na_linha(texto: str, marcador: str, partes: tuple[str, ...]) -> bool:
+    for linha in texto.splitlines():
+        if marcador in linha and cita_componentes(linha, partes):
+            return True
+    return False
 
 
 for rel in ESPERADOS:
@@ -115,14 +176,18 @@ vivos.extend(
         RAIZ / ".github/workflows/ci.yml",
         RAIZ / "README.md",
         RAIZ / "AGENTS.md",
+        RAIZ / "NOTICE.md",
         RAIZ / "app.py",
+        RAIZ / "docs/README.md",
         RAIZ / "data/external/README.md",
     ]
 )
-for pasta in ("docs/artigo", "docs/defesa", "docs/dados", "docs/orientacao"):
+for pasta in ("docs/artigo", "docs/defesa", "docs/dados", "docs/orientacao", "docs/arquivo"):
     base = RAIZ / pasta
     if base.exists():
         vivos.extend(sorted(base.rglob("*.md")))
+        if pasta == "docs/orientacao":
+            vivos.extend(sorted(base.rglob("*.txt")))
 
 for arq in vivos:
     if not arq.exists() or arq.name == "check_docs_layout.py":
@@ -132,13 +197,34 @@ for arq in vivos:
         if antigo in texto:
             ERROS.append(f"referencia antiga em {arq.relative_to(RAIZ)}: {antigo}")
 
-for rel, partes in BUILDERS.items():
+for rel, constantes in BUILDERS.items():
     arq = RAIZ / rel
     if not arq.exists():
         ERROS.append(f"builder ausente: {rel}")
         continue
     texto = arq.read_text(encoding="utf-8", errors="ignore")
-    if not cita_componentes(texto, partes):
+    try:
+        arvore = ast.parse(texto)
+    except SyntaxError as exc:
+        ERROS.append(f"builder com sintaxe inválida: {rel}: {exc}")
+        continue
+    for nome, partes in constantes.items():
+        componentes = componentes_atribuicao(arvore, nome)
+        if not componentes:
+            ERROS.append(f"builder sem constante: {rel}:{nome}")
+        elif tuple(componentes[: len(partes)]) != partes:
+            ERROS.append(
+                f"builder com caminho antigo: {rel}:{nome} -> "
+                f"{'/'.join(componentes)}"
+            )
+
+for rel, (marcador, partes) in TEXTOS.items():
+    arq = RAIZ / rel
+    if not arq.exists():
+        ERROS.append(f"builder ausente: {rel}")
+        continue
+    texto = arq.read_text(encoding="utf-8", errors="ignore")
+    if not cita_na_linha(texto, marcador, partes):
         ERROS.append(
             f"builder sem caminho novo: {rel} -> {'/'.join(partes)}"
         )

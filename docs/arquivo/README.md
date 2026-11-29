@@ -9,8 +9,9 @@ Esta pasta reúne o legado do TCC. A entrega atual é o artigo 2013–2024 em
   fichamentos do referencial.
 - `monografia_2006_2024/` — texto consolidado da monografia 2006–2024,
   rascunho ABNT em DOCX/PDF e fontes LaTeX.
-- `versoes_artigo/` — versões de teste da estrutura do artigo e artefatos
-  intermediários (`p3`).
+- `versoes_artigo/` — versões de teste da estrutura do artigo.
+  `versoes_artigo/abnt_p3/` é um artefato local de build, ignorado e não
+  versionado.
 - `resumo_orientador.md` — resumo executivo da monografia antiga.
 - `apresentacao_roteiro.md` — roteiro do deck de 2006–2024.
 - `qa_final.md` — registro de QA da monografia.

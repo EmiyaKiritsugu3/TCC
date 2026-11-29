@@ -25,6 +25,8 @@ __pycache__/
 
 # Exemplo do orientador (PDF de terceiros; não versionar)
 artigo_exemplo/
+
+# Artefatos locais de build
 docs/.build/
 docs/arquivo/versoes_artigo/abnt_p3/
 
