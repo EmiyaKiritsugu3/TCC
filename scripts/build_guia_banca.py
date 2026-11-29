@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Gera o guia de estudo da banca em DOCX e PDF.
 
-Entrada: docs/guia_estudo_banca.md
-Saídas: docs/guia_estudo_banca.docx e .pdf
+Entrada: docs/defesa/guia_estudo_banca.md
+Saídas: docs/defesa/guia_estudo_banca.docx e .pdf
 """
 from __future__ import annotations
 
+import argparse
 import re
 import subprocess
 from pathlib import Path
@@ -16,8 +17,8 @@ from docx.shared import Cm, Pt
 from docx_common import configurar, pagina, paragrafo, runs, tabela
 
 RAIZ = Path(__file__).resolve().parent.parent
-ENTRADA = RAIZ / "docs" / "guia_estudo_banca.md"
-SAIDA = RAIZ / "docs" / "guia_estudo_banca.docx"
+ENTRADA = RAIZ / "docs" / "defesa" / "guia_estudo_banca.md"
+SAIDA = RAIZ / "docs" / "defesa" / "guia_estudo_banca.docx"
 VERDE = (0x0B, 0x3D, 0x2E)
 CINZA = (0x5F, 0x65, 0x5E)
 
@@ -72,11 +73,16 @@ def _quote(doc, texto: str) -> None:
               espaco=1.08, depois=4, recuo=False, alinhamento="justify")
 
 
-def main() -> None:
-    linhas = ENTRADA.read_text(encoding="utf-8").splitlines()
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--entrada", type=Path, default=ENTRADA)
+    parser.add_argument("--saida", type=Path, default=SAIDA)
+    parser.add_argument("--titulo", default="Guia de estudo para a banca — Artigo 2013–2024")
+    args = parser.parse_args(argv)
+    linhas = args.entrada.read_text(encoding="utf-8").splitlines()
     doc = Document()
     configurar(doc, top=2.2, left=2.2, bottom=2.0, right=2.2, tamanho=10.5)
-    doc.core_properties.title = "Guia de estudo para a banca — Artigo 2013–2024"
+    doc.core_properties.title = args.titulo
     doc.core_properties.author = "José Inamar de Medeiros Júnior"
 
     i = 0
@@ -136,11 +142,12 @@ def main() -> None:
         _paragrafo_md(doc, " ".join(bloco))
 
     pagina(doc)
-    doc.save(SAIDA)
-    print(f"gravado em: {SAIDA}")
+    args.saida.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(args.saida)
+    print(f"gravado em: {args.saida}")
     subprocess.run(
         ["libreoffice", "--headless", "--convert-to", "pdf",
-         "--outdir", str(SAIDA.parent), str(SAIDA)],
+         "--outdir", str(args.saida.parent), str(args.saida)],
         check=True,
     )
 
