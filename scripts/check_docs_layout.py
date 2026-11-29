@@ -72,14 +72,26 @@ ANTIGOS = [
 ]
 
 BUILDERS = {
-    "scripts/build_artigo.py": "docs/artigo/en",
-    "scripts/build_artigo_abnt.py": "docs/artigo/abnt",
-    "scripts/build_capa_artigo.py": "docs/.build",
-    "scripts/build_resumo_artigo.py": "docs/artigo/resumo",
-    "scripts/build_guia_banca.py": "docs/defesa",
-    "scripts/build_docx.py": "docs/arquivo/monografia_2006_2024",
-    "scripts/check_monografia.py": "docs/arquivo/monografia_2006_2024",
+    "scripts/build_artigo.py": ["docs", "artigo", "en"],
+    "scripts/build_artigo_abnt.py": ["docs", "artigo", "abnt"],
+    "scripts/build_capa_artigo.py": ["docs", ".build"],
+    "scripts/build_resumo_artigo.py": ["docs", "artigo", "resumo"],
+    "scripts/build_guia_banca.py": ["docs", "defesa"],
+    "scripts/build_docx.py": ["docs", "arquivo", "monografia_2006_2024"],
+    "scripts/check_monografia.py": ["docs", "arquivo", "monografia_2006_2024"],
 }
+
+
+def cita_componentes(texto: str, partes: list[str]) -> bool:
+    """Confere a sequência de componentes literais usada nos builders."""
+    pos = 0
+    for parte in partes:
+        alvo = f'"{parte}"'
+        idx = texto.find(alvo, pos)
+        if idx < 0:
+            return False
+        pos = idx + len(alvo)
+    return True
 
 ERROS: list[str] = []
 
@@ -120,13 +132,16 @@ for arq in vivos:
         if antigo in texto:
             ERROS.append(f"referencia antiga em {arq.relative_to(RAIZ)}: {antigo}")
 
-for rel, trecho in BUILDERS.items():
+for rel, partes in BUILDERS.items():
     arq = RAIZ / rel
     if not arq.exists():
         ERROS.append(f"builder ausente: {rel}")
         continue
-    if trecho not in arq.read_text(encoding="utf-8", errors="ignore"):
-        ERROS.append(f"builder sem caminho novo: {rel} -> {trecho}")
+    texto = arq.read_text(encoding="utf-8", errors="ignore")
+    if not cita_componentes(texto, partes):
+        ERROS.append(
+            f"builder sem caminho novo: {rel} -> {'/'.join(partes)}"
+        )
 
 if ERROS:
     print(f"FALHA: {len(ERROS)} problema(s) de organização")

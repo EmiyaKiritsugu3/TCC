@@ -2,9 +2,9 @@
 """Gera capa, folha de rosto e folha de avaliação no padrão UFRN/CERES-BSI.
 
 Saídas:
-  docs/capa_folha_rosto_artigo.docx
-  docs/capa_folha_rosto_artigo.pdf
-  docs/artigo_2013_2024_abnt_completo.pdf (pré-textuais + artigo)
+  docs/artigo/abnt/capa_folha_rosto_artigo.docx
+  docs/artigo/abnt/capa_folha_rosto_artigo.pdf
+  docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf (pré-textuais + artigo)
 """
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Cm, Pt
 
 RAIZ = Path(__file__).resolve().parent.parent
-SAIDA = RAIZ / "docs" / "capa_folha_rosto_artigo.docx"
-ARTIGO = RAIZ / "docs" / "artigo_2013_2024_abnt_p4.pdf"
-COMPLETO = RAIZ / "docs" / "artigo_2013_2024_abnt_completo.pdf"
+SAIDA = RAIZ / "docs" / "artigo" / "abnt" / "capa_folha_rosto_artigo.docx"
+ARTIGO = RAIZ / "docs" / ".build" / "artigo_2013_2024_abnt_p4.pdf"
+COMPLETO = RAIZ / "docs" / "artigo" / "abnt" / "artigo_2013_2024_abnt_completo.pdf"
 
 TITULO = ("VANTAGEM DE JOGAR EM CASA NA SÉRIE A: UMA ANÁLISE BASEADA "
           "EM MODELOS DE 12 TEMPORADAS (2013–2024)")
@@ -136,6 +136,7 @@ def main() -> None:
     _avaliacao(doc)
     doc.core_properties.title = TITULO
     doc.core_properties.author = AUTOR
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
     doc.save(SAIDA)
     subprocess.run(
         ["libreoffice", "--headless", "--convert-to", "pdf",
