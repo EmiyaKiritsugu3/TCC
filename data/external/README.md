@@ -35,9 +35,9 @@ PYTHONPATH=src python3 scripts/analyze_external.py
 - `quality_external.json` — cobertura por temporada e regras de limpeza.
 - `external_summary.json` — análise final (blocos, correlações, arbitragem).
 
-O relatório interpretativo está em `docs/analise_publico_arbitragem.md`.
+O relatório interpretativo está em `docs/dados/analise_publico_arbitragem.md`.
 
 ## Licença
 
-Ver `docs/fontes_externas.md` e os `FONTE.md` de cada subpasta. Em resumo:
+Ver `docs/dados/fontes_externas.md` e os `FONTE.md` de cada subpasta. Em resumo:
 não redistribuir os CSVs; citar as fontes; usar dados derivados.

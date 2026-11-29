@@ -81,6 +81,9 @@ jobs:
             figuras/tab_cartoes.csv data/external/cards/QUALITY.json \
             data/external/cards/cards_summary.json docs/dados/analise_cartoes.md
 
+      - name: Conferir organizacao de docs
+        run: python3 scripts/check_docs_layout.py
+
       - name: Rodar testes com cobertura
         run: python3 -m pytest tests/ -q --cov=src --cov-report=term --cov-fail-under=90
 

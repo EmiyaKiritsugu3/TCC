@@ -48,20 +48,23 @@ O `data/processed/matches_processed.csv` também não é versionado: é gerado
 localmente por `scripts/build_processed.py` (ver `data/processed/README.md`).
 Validação cruzada 2018–2024 contra o OpenFootball (CC0, versionado em
 `data/external/`): **2.659/2.660 idênticas, zero divergências de placar**
-(1 exceção de data explicada — jogo de dois dias). Ver `docs/validacao_cruzada.md`.
+(1 exceção de data explicada — jogo de dois dias). Ver `docs/dados/validacao_cruzada.md`.
 
-## Monografia
+## Monografia 2006–2024 (arquivo)
 
-Texto vigente em `docs/monografia_v2.md` (Tabelas 1–11, Figuras 1–13, apêndices A–D).
+> A entrega atual é o artigo 2013–2024 em `docs/artigo/`. Esta seção descreve
+> apenas o legado.
+
+Texto histórico em `docs/arquivo/monografia_2006_2024/monografia_v2.md` (Tabelas 1–11, Figuras 1–13, apêndices A–D).
 Antes de alterar qualquer número no texto, rode `python3 scripts/check_monografia.py`
 — ele acumula as divergências entre texto, base e tabelas e falha (exit 1) ao final da auditoria.
-O PDF final de depósito (`docs/monografia_final.pdf`) será adicionado quando existir.
+O PDF final de depósito (`docs/arquivo/monografia_2006_2024/monografia_final.pdf`) será adicionado quando existir.
 Titularidade e proveniência em `NOTICE.md`.
 
 ## Dados externos (opcional)
 
-A avaliação de público e arbitragem está em `docs/fontes_externas.md`,
-`docs/analise_publico_arbitragem.md` e `docs/auditoria_dados.md`. Os scripts `fetch_basedosdados.py`,
+A avaliação de público e arbitragem está em `docs/dados/fontes_externas.md`,
+`docs/dados/analise_publico_arbitragem.md` e `docs/dados/auditoria_dados.md`. Os scripts `fetch_basedosdados.py`,
 `parse_fbref.py`, `join_external.py`, `build_external.py` e
 `analyze_external.py` geram arquivos locais em `data/external/` (CSVs e JSON);
 metadados e resumos derivados são versionados. Requerem `pip install -e .` ou
@@ -79,7 +82,7 @@ PYTHONPATH=src python3 scripts/build_cards.py
 PYTHONPATH=src python3 scripts/analyze_cards.py
 ```
 
-Relatório: `docs/analise_cartoes.md`; figura: `figuras/fig13_cartoes.png`.
+Relatório: `docs/dados/analise_cartoes.md`; figura: `figuras/fig13_cartoes.png`.
 
 ### Recorte 2013–2024 (artigo, base MIT)
 
@@ -88,7 +91,7 @@ resultados, gols, estádios e cartões de 2013–2024. Requer
 `pip install -r requirements-dev.txt` (inclui `python-docx`), LibreOffice para
 o PDF e Poppler (`pdfunite`, `pdfinfo`) para o pacote completo. A Figura 2 usa
 `data/external/context_clean.csv`, gerado pelo pipeline externo descrito em
-`docs/fontes_externas.md`.
+`docs/dados/fontes_externas.md`.
 
 ```bash
 PYTHONPATH=src python3 scripts/build_mit_base.py
@@ -109,17 +112,17 @@ python3 -m streamlit run app.py
 O dashboard continua usando a base 2006–2024 por padrão; as variáveis
 `TCC_PROCESSED` e `TCC_QUALITY` selecionam o recorte sem alterar o código.
 
-O artigo é escrito em inglês (2013–2024); `docs/artigo_2013_2024.md` é a fonte
+O artigo é escrito em inglês (2013–2024); `docs/artigo/en/artigo_2013_2024.md` é a fonte
 editável e `build_artigo.py` gera `.docx` e `.pdf`. A versão em português usa
-`docs/artigo_2013_2024_pt.md`:
+`docs/artigo/pt/artigo_2013_2024_pt.md`:
 
 ```bash
 PYTHONPATH=src python3 scripts/build_artigo.py        # inglês
 PYTHONPATH=src python3 scripts/build_artigo.py --pt   # português
 ```
 
-O resumo para o orientador fica em `docs/resumo_artigo_orientador.pdf`.
-O guia de estudo para a banca fica em `docs/guia_estudo_banca.md` (e `.pdf`,
+O resumo para o orientador fica em `docs/artigo/resumo/resumo_artigo_orientador.pdf`.
+O guia de estudo para a banca fica em `docs/defesa/guia_estudo_banca.md` (e `.pdf`,
 gerado por `scripts/build_guia_banca.py`). O treinador de voz local fica em
 `tools/viva_voz/README.md`.
 A apresentação do artigo (10 slides) fica em
@@ -138,8 +141,8 @@ Versão ABNT (NBR 6022), com referências NBR 6023:
 PYTHONPATH=src python3 scripts/build_artigo_abnt.py
 ```
 
-Saídas: `docs/artigo_2013_2024_abnt.docx` e `.pdf`; a fonte editável é
-`docs/artigo_2013_2024_abnt.md`.
+Saídas: `docs/artigo/abnt/artigo_2013_2024_abnt.docx` e `.pdf`; a fonte editável é
+`docs/artigo/abnt/artigo_2013_2024_abnt.md`.
 
 Para gerar o pacote com capa, folha de rosto e folha de avaliação
 (numeração do artigo começando em 4):
@@ -149,8 +152,8 @@ PYTHONPATH=src python3 scripts/build_artigo_abnt.py --inicio 4
 PYTHONPATH=src python3 scripts/build_capa_artigo.py
 ```
 
-Saídas: `docs/capa_folha_rosto_artigo.pdf`, `.docx` e
-`docs/artigo_2013_2024_abnt_completo.pdf` (pré-textuais + artigo).
+Saídas: `docs/artigo/abnt/capa_folha_rosto_artigo.pdf`, `.docx` e
+`docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf` (pré-textuais + artigo).
 
 Depois do pipeline externo, a auditoria completa dos dados:
 
@@ -166,4 +169,5 @@ python3 scripts/audit_data.py
 - `scripts/bootstrap.py`, `scripts/build_processed.py`, `scripts/analyze_context.py`, `scripts/audit_data.py`, `scripts/check_monografia.py`, `scripts/build_deck.py`
 - `tests/` — testes rápidos com fixtures em `tests/data/`; testes com o CSV real levam o marker `integration`
 - `.github/workflows/ci.yml` — cadeia de validação (instalação, base, testes, validações, auditoria)
-- `docs/auditoria_fase1.md`, `docs/data_dictionary.md`
+- `docs/README.md` — índice da documentação (artigo, defesa, dados, orientação e legado)
+- `docs/dados/auditoria_fase1.md`, `docs/dados/data_dictionary.md`
