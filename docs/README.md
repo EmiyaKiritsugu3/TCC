@@ -12,7 +12,9 @@
 
 ## Defesa
 
-- [`defesa/guia_estudo_banca.md`](defesa/guia_estudo_banca.md) — guia de estudo da banca.
+- [`defesa/guia_estudo_banca.md`](defesa/guia_estudo_banca.md) — guia completo de estudo da banca.
+- [`defesa/guia_banca_essencial.md`](defesa/guia_banca_essencial.md) — versão essencial de 2 páginas.
+- [`defesa/cartao_formulas.md`](defesa/cartao_formulas.md) — cartão de fórmulas de 1 página.
 - [`defesa/matematica_para_defesa.md`](defesa/matematica_para_defesa.md) — fórmulas e métodos para a arguição.
 
 ## Dados e validação

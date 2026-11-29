@@ -123,7 +123,9 @@ PYTHONPATH=src python3 scripts/build_artigo.py --pt   # português
 
 O resumo para o orientador fica em `docs/artigo/resumo/resumo_artigo_orientador.pdf`.
 O guia de estudo para a banca fica em `docs/defesa/guia_estudo_banca.md` (e `.pdf`,
-gerado por `scripts/build_guia_banca.py`). O treinador de voz local fica em
+gerado por `scripts/build_guia_banca.py`). A versão essencial fica em
+`docs/defesa/guia_banca_essencial.md` (2 páginas) e o cartão de fórmulas em
+`docs/defesa/cartao_formulas.md`. O treinador de voz local fica em
 `tools/viva_voz/README.md`.
 A apresentação do artigo (10 slides) fica em
 `apresentacao/apresentacao_artigo_2013_2024.pptx` e `.pdf`, gerada por
