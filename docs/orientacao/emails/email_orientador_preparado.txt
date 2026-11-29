@@ -1,0 +1,61 @@
+Assunto: TCC — artigo final 2013–2024 para avaliação
+
+Prof. Barboza,
+
+Fechei o trabalho no formato de artigo e substituí a monografia extensa pelo
+recorte 2013–2024. A versão final está na main (PR #5 mergeada) e usa a base
+aberta BrazilianFootball/Data (MIT): 4.559 partidas, 12 temporadas.
+
+Resultados principais:
+- Pollard de 63,0% (IC 95% 61,7–64,3), 13,0 pontos percentuais acima da
+  neutralidade.
+- Queda de 65,0% em 2013–2018 para 61,0% em 2019–2024 (diferença de 4,0 p.p.;
+  IC bootstrap por cluster 0,9–6,6), com ponto de quebra estimado em 2019.
+- Modelo de Poisson de ataque–defesa: o multiplicador de gols do mandante cai
+  12,0% (de 1,565 para 1,377), e o prêmio de gols em casa cai de +56,5% para
+  +37,7% (18,8 p.p.).
+- Apenas 2,2% da variância da vantagem por equipe-temporada está entre equipes;
+  os 97,8% restantes são variação equipe-temporada.
+- Público: associação fraca com a vantagem de casa (ρ = 0,08) e forte com a
+  força do clube (ρ = 0,41). Em 2020, sem torcida, o Pollard foi 60,2%; em
+  2022–2024, com público de volta, 60,6%.
+- Cartões: diferença-em-diferenças de +0,35 (IC 95% −0,03 a +0,72), ainda
+  imprecisa. Pênaltis convertidos no piloto 2019–2020 (n = 760): +0,05 por jogo
+  (IC 95% −0,06 a +0,15), sem mudança detectável.
+- Validação: 2.658 de 2.660 placares idênticos ao OpenFootball (99,92%),
+  12/12 campeões recalculados; 117 testes; auditoria de dados com 150
+  verificações e 0 falhas.
+
+Entregáveis:
+- docs/artigo/en/artigo_2013_2024.pdf — artigo em inglês (9 p.)
+- docs/artigo/pt/artigo_2013_2024_pt.pdf — artigo em português (10 p.)
+- docs/artigo/abnt/artigo_2013_2024_abnt.pdf — artigo em ABNT (16 p.)
+- docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf — capa, folha de rosto, avaliação e
+  artigo (19 p.; o artigo começa na página 4)
+- docs/artigo/resumo/resumo_artigo_orientador.pdf — resumo para o senhor (2 p.)
+
+Links:
+- Repositório: https://github.com/EmiyaKiritsugu3/TCC
+- Artigo em inglês: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/en/artigo_2013_2024.pdf
+- Artigo em português: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/pt/artigo_2013_2024_pt.pdf
+- Pacote ABNT completo: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf
+- Resumo: https://github.com/EmiyaKiritsugu3/TCC/blob/main/docs/artigo/resumo/resumo_artigo_orientador.pdf
+
+Preciso das suas decisões para fechar o depósito:
+
+1. O senhor confirma o formato artigo e o recorte 2013–2024 como entrega final?
+2. Poderia me enviar o template oficial UFRN/CERES-BSI e orientar sobre a ficha
+   SISBI?
+3. Quais são os nomes, a titulação, a instituição e a data da banca? Se a nota
+   já estiver definida, envio a folha de avaliação preenchida.
+4. Mantenho as seções de público e cartões como extensões do artigo ou deixo
+   apenas o núcleo (Pollard, mudança de nível e Poisson)?
+5. O dashboard entra como artefato complementar, com link no artigo, ou apenas
+   como material de reprodutibilidade?
+
+Os placeholders de nome, titulação, instituição, data e nota estão explícitos
+na folha de avaliação. Assim que o senhor enviar o template e os dados da
+banca, aplico e fecho o PDF de depósito.
+
+Atenciosamente,
+José Inamar de Medeiros Júnior

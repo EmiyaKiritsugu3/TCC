@@ -537,7 +537,7 @@ def conferir(texto: str, df: pd.DataFrame, tab1: pd.DataFrame,
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--monografia", type=Path,
-                   default=RAIZ / "docs" / "monografia_v2.md",
+                   default=RAIZ / "docs" / "arquivo" / "monografia_2006_2024" / "monografia_v2.md",
                    help="caminho do texto a auditar")
     args = p.parse_args(argv)
     caminho = args.monografia.resolve()

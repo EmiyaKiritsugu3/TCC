@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gera o artigo 2013–2024 em formato ABNT (DOCX e PDF).
 
-Entrada: docs/artigo_2013_2024_abnt.md
-Saídas: docs/artigo_2013_2024_abnt.docx e .pdf
+Entrada: docs/artigo/abnt/artigo_2013_2024_abnt.md
+Saídas: docs/artigo/abnt/artigo_2013_2024_abnt.docx e .pdf
 
 Formato: A4, margens 3 cm (superior/esquerda) e 2 cm (inferior/direita),
 Times New Roman 12, espaçamento 1,5, recuo de primeira linha 1,25 cm,
@@ -22,9 +22,9 @@ from docx.shared import Cm
 from docx_common import configurar, pagina, paragrafo, tabela
 
 RAIZ = Path(__file__).resolve().parent.parent
-ENTRADA = RAIZ / "docs" / "artigo_2013_2024_abnt.md"
-SAIDA = RAIZ / "docs" / "artigo_2013_2024_abnt.docx"
-SAIDA_P4 = RAIZ / "docs" / "artigo_2013_2024_abnt_p4.docx"
+ENTRADA = RAIZ / "docs" / "artigo" / "abnt" / "artigo_2013_2024_abnt.md"
+SAIDA = RAIZ / "docs" / "artigo" / "abnt" / "artigo_2013_2024_abnt.docx"
+SAIDA_P4 = RAIZ / "docs" / ".build" / "artigo_2013_2024_abnt_p4.docx"
 
 
 def _paragrafo(doc, texto: str, **kwargs) -> None:
@@ -179,6 +179,7 @@ def main(argv: list[str] | None = None) -> None:
     doc.core_properties.author = "José Inamar de Medeiros Júnior"
     _renderizar(doc, linhas, entrada.parent)
     _pagina(doc, args.inicio)
+    saida.parent.mkdir(parents=True, exist_ok=True)
     doc.save(saida)
     print(f"gravado em: {saida}")
     subprocess.run(

@@ -13,6 +13,6 @@ Dados externos de público e arbitragem: Base dos Dados/Transfermarkt
 FBref/Sports Reference. Cartões por partida: BrazilianFootball/Data (MIT,
 DOI `10.5281/zenodo.15207727`), extraídos dos borderôs da CBF. Os CSVs brutos e
 a base unida não são redistribuídos; apenas metadados, relatórios de qualidade
-e resumos derivados acompanham o repositório. Ver `docs/fontes_externas.md`,
-`docs/analise_publico_arbitragem.md`, `docs/analise_cartoes.md` e os arquivos
+e resumos derivados acompanham o repositório. Ver `docs/dados/fontes_externas.md`,
+`docs/dados/analise_publico_arbitragem.md`, `docs/dados/analise_cartoes.md` e os arquivos
 `FONTE.md` em `data/external/`.

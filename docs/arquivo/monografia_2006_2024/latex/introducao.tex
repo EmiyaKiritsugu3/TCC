@@ -1,0 +1,77 @@
+% Introdução em LaTeX
+% Compatível com biblatex-abnt (recomendado) ou adaptável para abntex2cite/natbib.
+% Exemplo de preambulo:
+% \documentclass[12pt,a4paper]{article}
+% \usepackage[utf8]{inputenc}
+% \usepackage[T1]{fontenc}
+% \usepackage[brazil]{babel}
+% \usepackage{csquotes}
+% \usepackage[backend=biber,style=abnt]{biblatex}
+% \addbibresource{referencias.bib}
+% \begin{document}
+
+\section{Introdução}
+
+No futebol, a atuação como mandante costuma estar associada a melhores resultados do que a atuação como visitante. Esse fenômeno, conhecido como vantagem de jogar em casa (\textit{home advantage}), tem sido investigado em diferentes esportes e ligas nacionais. No contexto do futebol brasileiro, estudos anteriores apontam que os mandantes concentram parcela relevante dos pontos disputados, com valores próximos de 65\% na escala de Pollard \parencite{silva2008,almeida2011}. Apesar dessa evidência consolidada, ainda é útil examinar o fenômeno em uma série histórica longa, homogênea e auditável, especialmente em um período que abrange mudanças relevantes no Campeonato Brasileiro Série A, como a consolidação do formato de pontos corridos com 20 clubes, a introdução do árbitro de vídeo (VAR) e a temporada atípica de 2020.
+
+Este trabalho adota como recorte as temporadas completas de 2006 a 2024 do Campeonato Brasileiro Série A masculino, totalizando 7.219 partidas com placar válido. A análise é descritiva e observacional: busca mensurar a magnitude da vantagem de mando e sua variação ao longo do tempo, sem atribuir relações causais aos fatores associados ao fenômeno. Além da análise estatística, o trabalho desenvolve um dashboard interativo para apoiar a exploração dos indicadores por período, temporada e equipe.
+
+\subsection{Problematização}
+
+A vantagem de jogar em casa é frequentemente citada em comentários esportivos, decisões técnicas e percepções de torcedores, mas nem sempre é examinada com base em critérios transparentes, séries temporais comparáveis e indicadores reproduzíveis. No caso do Campeonato Brasileiro Série A, a literatura nacional oferece evidências importantes, porém com recortes temporais distintos, granularidades diferentes e métricas nem sempre diretamente comparáveis \parencite{silva2008,almeida2011,ribeiro2022}. Essa fragmentação dificulta responder, de forma consistente, como a vantagem de mando se comportou ao longo das temporadas recentes do campeonato.
+
+Adicionalmente, dados esportivos públicos exigem cuidado com procedência, integridade, padronização e regras de exclusão. Sem um fluxo documentado de tratamento e validação, resultados agregados podem ser afetados por duplicidades, inconsistências de placar, variações de nomenclatura ou diferenças entre fontes. Soma-se a isso a necessidade de tornar os resultados acessíveis a usuários não técnicos: tabelas e scripts isolados podem ser suficientes para análise pontual, mas limitam a exploração interativa dos dados.
+
+Diante desse cenário, formula-se a seguinte pergunta de pesquisa: \textbf{qual foi a magnitude da vantagem de jogar em casa no Campeonato Brasileiro Série A entre 2006 e 2024, e como os indicadores de desempenho de mandantes e visitantes variaram entre as temporadas?}
+
+Como desdobramento, investigam-se as seguintes questões secundárias:
+\begin{enumerate}
+    \item Qual foi a proporção de vitórias dos mandantes, empates e vitórias dos visitantes no período?
+    \item Os mandantes marcaram, em média, mais gols por partida do que os visitantes?
+    \item Como o índice de vantagem em casa de Pollard variou ao longo das temporadas?
+    \item Quais diferenças descritivas podem ser observadas entre temporadas e equipes?
+    \item De que forma variáveis contextuais, como distância de viagem, clássico, estádio habitual, descanso e diferença de posição na tabela, estão associadas descritivamente ao índice de vantagem em casa?
+\end{enumerate}
+
+\subsection{Justificativa}
+
+A justificativa deste trabalho situa-se na interseção entre análise de dados, estatística aplicada e desenvolvimento de sistemas de informação. Do ponto de vista acadêmico, a pesquisa contribui ao organizar uma série anual longa e homogênea da Série A, com critérios explícitos de inclusão, limpeza, auditoria e validação. A construção de uma base tratada e verificável permite comparar temporadas sob a mesma régua metodológica, reduzindo o risco de confundir variações reais do fenômeno com diferenças de fonte, formato ou processamento.
+
+Do ponto de vista técnico e prático, o desenvolvimento de um dashboard interativo oferece uma interface de apoio à análise descritiva, permitindo que usuários explorem indicadores, filtros e visualizações sem necessidade de manipular diretamente os dados ou reexecutar cálculos manualmente. Essa abordagem está alinhada à análise de negócios descritiva, cujo foco é responder ao que aconteceu a partir de dados históricos \parencite{sharda2019}, e à visualização de informações como meio de comunicação eficaz de indicadores relevantes \parencite{few2006}.
+
+A contribuição do trabalho, portanto, não está em afirmar ineditismo do fenômeno da vantagem de mando, mas em combinar recorte temporal definido, tratamento reproduzível, validação dos dados, múltiplos indicadores descritivos e uma interface interativa para exploração pública e acadêmica dos resultados.
+
+\subsection{Estado da arte}
+
+A literatura sobre vantagem de jogar em casa é extensa no âmbito do esporte. Uma das formas mais difundidas de quantificação é o índice proposto por Pollard, que calcula o percentual de pontos conquistados pelos mandantes em relação ao total de pontos disputados em jogos com mando definido; valores acima de 50\% indicam vantagem do mandante \parencite[p.~50]{almeida2011,matos2020}. \textcite{matos2020} discutem diferentes formas de quantificar a vantagem em casa e reforçam a utilidade do índice de Pollard para comparações em esportes coletivos, especialmente por sua interpretação direta.
+
+No futebol brasileiro, \textcite{silva2008} compararam a vantagem de jogar em casa no Campeonato Brasileiro com ligas nacionais de outros países e encontraram valor de 64,9\% para a Série A no período analisado, indicando patamar superior ao observado em várias ligas europeias. Em estudo posterior, \textcite{almeida2011} analisaram as duas principais divisões do futebol profissional brasileiro entre 2003 e 2009 e reportaram vantagem de 65\% na Série A e 69\% na Série B, sugerindo que características estruturais, como viagens e condições de jogo, podem estar associadas à magnitude do fenômeno.
+
+Outros trabalhos investigaram fatores contextuais e variações temporais. \textcite{pollard2008br} examinaram diferenças entre equipes brasileiras e o efeito da distância percorrida, indicando que o deslocamento pode ser um fator relevante, embora não suficiente para explicar completamente a vantagem de mando. \textcite{neave2003} discutem a vantagem de casa sob a perspectiva da territorialidade, enquanto \textcite{nevill2002} apresentam evidência experimental de que o ruído da torcida pode influenciar decisões arbitrais, reduzindo a marcação de faltas contra o time mandante. Esses estudos mostram que a vantagem de casa é um fenômeno multifatorial, mas também evidenciam a dificuldade de isolar mecanismos causais a partir de dados observacionais.
+
+Mais recentemente, \textcite{ribeiro2022} analisaram o efeito da ausência de público durante a pandemia de COVID-19 no futebol brasileiro de elite, observando queda da vantagem de casa no período, sem atribuir causalidade isolada a um único fator. O resultado reforça a importância de analisar a variação temporal do fenômeno, mas também a necessidade de cautela ao interpretar mudanças coincidentes com múltiplos eventos, como ausência de torcida, mudanças de calendário e adoção do VAR.
+
+A lacuna explorada neste trabalho está na combinação de quatro elementos: (i) série anual longa e homogênea da Série A, restrita ao formato de 20 clubes em pontos corridos entre 2006 e 2024; (ii) tratamento de dados documentado e auditável, com validação cruzada em fonte independente; (iii) análise descritiva por período, temporada, equipe e contexto; e (iv) disponibilização dos resultados em dashboard interativo. Assim, o trabalho não propõe uma nova teoria causal para a vantagem de mando, mas oferece uma base empírica reproduzível e uma ferramenta de exploração para o caso brasileiro recente.
+
+\subsection{Objetivos}
+
+\subsubsection{Objetivo geral}
+
+Desenvolver um dashboard interativo para analisar estatisticamente a vantagem de jogar em casa no Campeonato Brasileiro Série A, considerando as temporadas de 2006 a 2024.
+
+\subsubsection{Objetivos específicos}
+
+\begin{enumerate}
+    \item Identificar uma fonte de dados históricos de partidas e documentar sua procedência, cobertura e limitações de uso.
+    \item Padronizar, auditar e validar os dados, registrando regras de limpeza, exclusões e verificações de consistência.
+    \item Calcular indicadores de resultados, gols, pontos e vantagem em casa, incluindo o índice de Pollard.
+    \item Comparar os indicadores entre temporadas e, de forma secundária, entre equipes.
+    \item Analisar descritivamente associações entre variáveis contextuais das partidas e a vantagem de mando, sem inferência causal.
+    \item Construir visualizações interativas que permitam explorar os indicadores calculados em um dashboard web.
+    \item Testar os cálculos e verificar a correspondência entre os valores apresentados pelo dashboard e a base de dados validada.
+\end{enumerate}
+
+% \printbibliography % para biblatex
+% \bibliographystyle{abntex2-alf} % para abntex2cite
+% \bibliography{referencias}       % para abntex2cite/natbib
+% \end{document}

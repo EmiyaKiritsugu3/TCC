@@ -192,7 +192,7 @@ Pollard `VC = Pm/(Pm+Pv)×100` (indefinido se Pm+Pv = 0).
 **Limitações:** a base tem placar e mando; a aba Contexto acrescenta distância,
 clássico, estádio, descanso e força. Torcida, arbitragem, elenco e clima não são
 medidos, e nenhuma associação é causal.
-Detalhes em `docs/data_dictionary.md` e `docs/auditoria_fase1.md`.""")
+Detalhes em `docs/dados/data_dictionary.md` e `docs/dados/auditoria_fase1.md`.""")
     try:
         import json
         q = json.loads(QUALITY.read_text(encoding="utf-8"))

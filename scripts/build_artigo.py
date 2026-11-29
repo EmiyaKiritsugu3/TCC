@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gera o artigo 2013–2024 em DOCX e PDF (layout de manuscrito).
 
-Entrada: docs/artigo_2013_2024.md
-Saídas: docs/artigo_2013_2024.docx e .pdf
+Entrada: docs/artigo/en/artigo_2013_2024.md e docs/artigo/pt/artigo_2013_2024_pt.md
+Saídas: docs/artigo/en/artigo_2013_2024.docx e .pdf; docs/artigo/pt/artigo_2013_2024_pt.docx e .pdf
 """
 from __future__ import annotations
 
@@ -18,10 +18,10 @@ from docx.shared import Cm, RGBColor
 from docx_common import configurar, pagina, paragrafo, tabela
 
 RAIZ = Path(__file__).resolve().parent.parent
-ENTRADA_EN = RAIZ / "docs" / "artigo_2013_2024.md"
-SAIDA_EN = RAIZ / "docs" / "artigo_2013_2024.docx"
-ENTRADA_PT = RAIZ / "docs" / "artigo_2013_2024_pt.md"
-SAIDA_PT = RAIZ / "docs" / "artigo_2013_2024_pt.docx"
+ENTRADA_EN = RAIZ / "docs" / "artigo" / "en" / "artigo_2013_2024.md"
+SAIDA_EN = RAIZ / "docs" / "artigo" / "en" / "artigo_2013_2024.docx"
+ENTRADA_PT = RAIZ / "docs" / "artigo" / "pt" / "artigo_2013_2024_pt.md"
+SAIDA_PT = RAIZ / "docs" / "artigo" / "pt" / "artigo_2013_2024_pt.docx"
 VERDE = RGBColor(0x14, 0x53, 0x2D)
 CINZA = RGBColor(0x55, 0x55, 0x55)
 
@@ -157,6 +157,7 @@ def main(argv: list[str] | None = None) -> None:
     doc.core_properties.author = "José Inamar de Medeiros Júnior"
     _renderizar(doc, linhas, entrada.parent)
     pagina(doc, cabecalho=header)
+    saida.parent.mkdir(parents=True, exist_ok=True)
     doc.save(saida)
     print(f"gravado em: {saida}")
     subprocess.run(
