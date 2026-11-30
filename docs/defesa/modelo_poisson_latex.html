@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Modelo de Poisson ataque–defesa</title>
+    <link rel="stylesheet" href="katex/katex.min.css" />
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 20mm 18mm 20mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: #14231b;
+        font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        max-width: 170mm;
+        margin: 0 auto;
+      }
+      .kicker {
+        font-size: 8.5pt;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #6e7a70;
+      }
+      h1 {
+        margin: 4px 0 6px;
+        font-size: 21pt;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #0b6b4f;
+      }
+      .lead {
+        margin: 0 0 14px;
+        font-size: 11pt;
+        color: #3d4a42;
+      }
+      h2 {
+        margin: 18px 0 6px;
+        padding-bottom: 3px;
+        border-bottom: 1.5px solid #cfc8b8;
+        font-size: 12.5pt;
+        color: #0b6b4f;
+      }
+      h3 {
+        margin: 12px 0 4px;
+        font-size: 10.8pt;
+        color: #14231b;
+      }
+      p {
+        margin: 5px 0 8px;
+      }
+      ul,
+      ol {
+        margin: 5px 0 8px 18px;
+        padding: 0;
+      }
+      li {
+        margin: 2px 0;
+      }
+      .eq {
+        margin: 10px 0 12px;
+        padding: 10px 14px;
+        background: #f3efe4;
+        border-left: 4px solid #0b6b4f;
+        overflow: hidden;
+        font-size: 10.5pt;
+      }
+      .eq .katex-display {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 12px;
+        font-size: 9.6pt;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d8d1c1;
+        padding: 4px 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 700;
+        color: #0b6b4f;
+        border-bottom: 1.5px solid #14231b;
+      }
+      code {
+        font-family: "JetBrains Mono", "Consolas", monospace;
+        font-size: 9.5pt;
+        background: #f3efe4;
+        padding: 0 3px;
+      }
+      .note {
+        margin: 8px 0;
+        padding: 8px 12px;
+        background: #fbf7ec;
+        border: 1px solid #d8d1c1;
+        font-size: 9.6pt;
+      }
+      .small {
+        color: #6e7a70;
+        font-size: 9pt;
+      }
+      .math {
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kicker">Artigo 2013–2024 · seção 3.3</div>
+    <h1>Modelo de Poisson ataque–defesa</h1>
+    <p class="lead">
+      Uma leitura da equação do artigo, com as fórmulas renderizadas em LaTeX.
+      A ideia central: o modelo descreve a <strong>taxa esperada de gols</strong>
+      de cada equipe, não o placar exato.
+    </p>
+
+    <h2>1. A equação</h2>
+    <p>
+      Para a partida entre o mandante <span class="math" data-tex="i"></span> e o
+      visitante <span class="math" data-tex="j"></span> na temporada
+      <span class="math" data-tex="t"></span>, o modelo especifica:
+    </p>
+    <div class="eq" id="eq-main"></div>
+
+    <p>
+      O lado esquerdo é o <strong>logaritmo natural</strong> da taxa esperada de
+      gols. O lado direito é uma soma de efeitos. Como o modelo é log-linear,
+      cada efeito se torna multiplicativo quando aplicamos
+      <span class="math" data-tex="\exp(\cdot)"></span>.
+    </p>
+
+    <h2>2. O que cada símbolo significa</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%">Símbolo</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="math" data-tex="i"></span></td>
+          <td>equipe mandante</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="j"></span></td>
+          <td>equipe visitante</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="t"></span></td>
+          <td>temporada</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="\lambda^{H}_{ijt}"></span></td>
+          <td>gols esperados do mandante <span class="math" data-tex="i"></span></td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="\lambda^{A}_{ijt}"></span></td>
+          <td>gols esperados do visitante <span class="math" data-tex="j"></span></td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="\mu"></span></td>
+          <td>intercepto: nível base de gols</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="a_i"></span></td>
+          <td>ataque da equipe <span class="math" data-tex="i"></span> (relativo à referência)</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="d_j"></span></td>
+          <td>defesa da equipe <span class="math" data-tex="j"></span>; entra com sinal negativo</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="\gamma"></span></td>
+          <td>vantagem de casa antes de 2019</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="\delta"></span></td>
+          <td>mudança da vantagem de casa depois de 2019</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="\mathbf{1}(t \ge 2019)"></span></td>
+          <td>vale 1 em 2019–2024 e 0 em 2013–2018</td>
+        </tr>
+        <tr>
+          <td><span class="math" data-tex="\theta_t"></span></td>
+          <td>efeito fixo da temporada, comum aos dois lados</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Por que o log?</h2>
+    <p>
+      A taxa de gols precisa ser positiva. O log garante isso: qualquer soma
+      pode virar um número positivo depois de <span class="math" data-tex="\exp"></span>.
+      Além disso, no log os efeitos <strong>somam</strong>; em gols, eles
+      <strong>multiplicam</strong>.
+    </p>
+    <div class="eq" id="eq-exp"></div>
+    <p>
+      Assim, <span class="math" data-tex="\exp(a_i)"></span> é o multiplicador
+      de ataque da equipe <span class="math" data-tex="i"></span>, e
+      <span class="math" data-tex="\exp(-d_j)"></span> é o multiplicador dos
+      gols do adversário contra a defesa <span class="math" data-tex="j"></span>.
+      Um coeficiente zero significa multiplicador 1: nenhum efeito.
+    </p>
+
+    <h2>4. A equipe de referência</h2>
+    <p>
+      Ataque e defesa só são identificados <strong>relativos</strong>. Se somarmos
+      uma constante a todos os ataques e a todas as defesas, a equação não muda.
+      Por isso o modelo fixa uma equipe de referência com
+      <span class="math" data-tex="a = d = 0"></span>. Neste artigo, a referência
+      é o <strong>America-MG</strong>; a temporada de referência é <strong>2013</strong>
+      (<span class="math" data-tex="\theta_{2013}=0"></span>).
+    </p>
+    <p>
+      Os valores das outras equipes são relativos a ela. Trocar a referência
+      desloca a escala dos coeficientes, mas não muda as diferenças entre
+      equipes nem o efeito de casa.
+    </p>
+
+    <h2>5. Como ler os coeficientes</h2>
+    <ul>
+      <li>
+        <span class="math" data-tex="\exp(a_i)-1"></span>: percentual de gols a
+        mais (ou a menos) que a equipe <span class="math" data-tex="i"></span>
+        marca em relação à referência, contra a mesma defesa.
+      </li>
+      <li>
+        <span class="math" data-tex="\exp(-d_j)-1"></span>: percentual de gols a
+        menos (ou a mais) que o adversário marca contra a defesa
+        <span class="math" data-tex="j"></span>. Defesa melhor → valor menor que 1.
+      </li>
+      <li>
+        <span class="math" data-tex="\exp(\gamma)-1"></span>: vantagem de casa
+        antes de 2019. No artigo, <span class="math" data-tex="+56{,}5\%"></span>.
+      </li>
+      <li>
+        <span class="math" data-tex="\exp(\gamma+\delta)-1"></span>: vantagem de
+        casa depois de 2019. No artigo, <span class="math" data-tex="+37{,}7\%"></span>.
+      </li>
+      <li>
+        <span class="math" data-tex="\exp(\delta)-1"></span>: mudança do
+        multiplicador de casa. No artigo, <span class="math" data-tex="-12{,}0\%"></span>.
+      </li>
+    </ul>
+    <p>
+      Exemplos: <span class="math" data-tex="a_{\text{Palmeiras}}=0{,}477"></span>
+      → <span class="math" data-tex="\exp(0{,}477)=1{,}611"></span> (61,1% acima da
+      referência). <span class="math" data-tex="d_{\text{Corinthians}}=0{,}369"></span>
+      → <span class="math" data-tex="\exp(-0{,}369)=0{,}692"></span> (30,8% menos
+      gols do adversário).
+    </p>
+
+    <h2>6. O que o modelo não faz</h2>
+    <ul>
+      <li>Não prevê o placar exato; estima a taxa esperada de gols.</li>
+      <li>Não aplica a correção de Dixon–Coles para placares baixos, porque o foco é o parâmetro de casa.</li>
+      <li>Não estima uma vantagem de casa por clube; o parâmetro <span class="math" data-tex="\gamma"></span> é comum à liga. A heterogeneidade entre clubes é analisada à parte, pelo ICC.</li>
+      <li>Não é causal: 2019 coincide com o VAR, mas o modelo não isola a causa.</li>
+      <li>Não é um ranking absoluto: os coeficientes são relativos à referência.</li>
+    </ul>
+
+    <h2>7. Como o modelo é estimado</h2>
+    <p>
+      O modelo é ajustado por máxima verossimilhança poissoniana, via
+      <strong>IRLS</strong> (mínimos quadrados reponderados iterativamente).
+      A base tem <strong>4.559 partidas</strong> e <strong>9.118 observações</strong>
+      de gols (duas por partida), com <strong>84 parâmetros</strong>:
+      35 ataques + 35 defesas + intercepto + casa + interação + 11 temporadas.
+    </p>
+    <p>
+      Os erros-padrão são <strong>cluster-robustos por partida</strong>, porque os
+      dois placares do mesmo jogo são correlacionados. A dispersão de Pearson é
+      <span class="math" data-tex="0{,}925"></span>, próxima de 1: não há evidência
+      de superdispersão que exigisse binomial negativa.
+    </p>
+
+    <h2>8. Resumo em cinco linhas</h2>
+    <ol>
+      <li>Cada partida vira duas linhas: gols do mandante e gols do visitante.</li>
+      <li>Cada linha entra na equação com ataque, defesa do adversário, casa, pós-2019 e temporada.</li>
+      <li>O log transforma soma em multiplicação; <span class="math" data-tex="\exp"></span> volta para a escala de gols.</li>
+      <li>Os coeficientes são relativos à equipe de referência (America-MG).</li>
+      <li>O modelo estima uma vantagem de casa comum; não é um ranking de clubes nem uma previsão de placar.</li>
+    </ol>
+
+    <p class="small">
+      Notação: <span class="math" data-tex="\log"></span> é o logaritmo natural
+      (<span class="math" data-tex="\ln"></span>); <span class="math" data-tex="\exp(x)=e^x"></span>.
+      Fonte dos dados: BrazilianFootball/Data (MIT); validação: OpenFootball (CC0).
+    </p>
+
+    <script src="katex/katex.min.js"></script>
+    <script>
+      const display = [
+        {
+          id: "eq-main",
+          tex: String.raw`\begin{aligned}
+            \log \lambda^{H}_{ijt} &= \mu + a_i - d_j + \gamma \\
+            &\quad + \delta\cdot\mathbf{1}(t \ge 2019) + \theta_t,\\[2pt]
+            \log \lambda^{A}_{ijt} &= \mu + a_j - d_i + \theta_t.
+          \end{aligned}`,
+        },
+        {
+          id: "eq-exp",
+          tex: String.raw`\begin{aligned}
+            \lambda^{H}_{ijt} &= \exp\!\left(\mu + a_i - d_j + \gamma
+              + \delta\cdot\mathbf{1}(t \ge 2019) + \theta_t\right),\\
+            \lambda^{A}_{ijt} &= \exp\!\left(\mu + a_j - d_i + \theta_t\right).
+          \end{aligned}`,
+        },
+      ];
+      for (const { id, tex } of display) {
+        katex.render(tex, document.getElementById(id), {
+          displayMode: true,
+          throwOnError: false,
+          strict: false,
+        });
+      }
+      document.querySelectorAll(".math").forEach((el) => {
+        katex.render(el.dataset.tex, el, {
+          displayMode: false,
+          throwOnError: false,
+          strict: false,
+        });
+      });
+    </script>
+  </body>
+</html>

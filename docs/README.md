@@ -17,6 +17,7 @@
 - [`defesa/cartao_formulas.md`](defesa/cartao_formulas.md) — cartão de fórmulas de 1 página.
 - [`defesa/matematica_para_defesa.md`](defesa/matematica_para_defesa.md) — fórmulas e métodos para a arguição.
 - [`defesa/contas_poisson.md`](defesa/contas_poisson.md) — contas passo a passo do Poisson, dos gols brutos aos coeficientes.
+- [`defesa/modelo_poisson_latex.pdf`](defesa/modelo_poisson_latex.pdf) — seção 3.3 com as fórmulas renderizadas em LaTeX.
 
 ## Dados e validação
 
