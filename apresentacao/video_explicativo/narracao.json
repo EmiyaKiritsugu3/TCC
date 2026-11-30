@@ -1,0 +1,95 @@
+{
+  "scenes": [
+    {
+      "id": "01-hook",
+      "title": "De onde vem o 1,611?",
+      "beats": [
+        "No modelo, o ataque do Palmeiras vale um vírgula seis.",
+        "Mas de onde vem esse número?",
+        "Ele não é a média de gols.",
+        "Vamos seguir uma partida real, linha por linha, até o coeficiente."
+      ]
+    },
+    {
+      "id": "02-partida",
+      "title": "A partida vira duas linhas",
+      "beats": [
+        "A base tem quatro mil quinhentos e cinquenta e nove partidas da Série A, de dois mil e treze a dois mil e vinte e quatro.",
+        "Cada linha da tabela tem temporada, data, mandante, visitante, gols e estádio.",
+        "O modelo usa os gols e os identificadores. O resto fica para as análises descritivas.",
+        "Cada partida vira duas linhas: os gols do mandante e os gols do visitante.",
+        "Vasco um, Portuguesa zero. Até aqui, só o placar."
+      ]
+    },
+    {
+      "id": "03-matriz",
+      "title": "A matriz do modelo",
+      "beats": [
+        "Para cada linha, o modelo precisa saber quem atacava e quem defendia.",
+        "O ataque entra com mais um. A defesa do adversário entra com menos um.",
+        "São trinta e cinco colunas de ataque e trinta e cinco de defesa, porque uma equipe fica de fora como referência.",
+        "Mais onze colunas de temporada, porque dois mil e treze é a referência.",
+        "Mais intercepto, casa e a interação casa pós-dois mil e dezenove. Total: oitenta e quatro coeficientes."
+      ]
+    },
+    {
+      "id": "04-equacao",
+      "title": "As duas equações",
+      "beats": [
+        "O log da taxa esperada de gols do mandante é o intercepto, mais o ataque da equipe, menos a defesa do adversário.",
+        "Mais a vantagem de casa, a mudança depois de dois mil e dezenove e o efeito da temporada.",
+        "O sinal negativo da defesa é o que faz uma boa defesa reduzir o lambda do adversário.",
+        "Para o visitante, é o ataque dele, menos a defesa do mandante, mais a temporada.",
+        "O log garante que a taxa esperada seja sempre positiva."
+      ]
+    },
+    {
+      "id": "05-irls",
+      "title": "Como o modelo aprende",
+      "beats": [
+        "A verossimilhança poissoniana mede o quão provável são os gols observados, dada a taxa esperada.",
+        "O ajuste é iterativo: o modelo calcula o esperado, mede o resíduo e corrige ataque e defesa.",
+        "O IRLS resolve um sistema ponderado; os pesos são o próprio lambda.",
+        "Se uma equipe marcou sessenta gols e o modelo esperava cinquenta e cinco, sobram cinco. O ataque sobe.",
+        "Se esperava sessenta e dois, o ataque desce. E o processo se repete até convergir.",
+        "A dispersão de Pearson fica em zero vírgula nove dois cinco, perto de um. Não há evidência de superdispersão.",
+        "Os erros padrão são cluster-robustos por partida, porque os dois placares do mesmo jogo são correlacionados."
+      ]
+    },
+    {
+      "id": "06-coeficientes",
+      "title": "Os coeficientes",
+      "beats": [
+        "No fim, o ataque do Palmeiras fica um vírgula seis: cerca de sessenta e um por cento acima da referência.",
+        "O intervalo vai de um vírgula três sete a um vírgula nove.",
+        "A defesa do Corinthians fica zero vírgula seis nove: o adversário marca cerca de trinta e um por cento menos.",
+        "O intervalo do Corinthians vai de zero vírgula seis a zero vírgula oito.",
+        "A referência é o América-MG, com ataque e defesa iguais a zero.",
+        "Os intervalos são cluster-robustos por partida."
+      ]
+    },
+    {
+      "id": "07-tabela",
+      "title": "A tabela completa",
+      "beats": [
+        "A tabela completa tem trinta e cinco ataques e trinta e cinco defesas.",
+        "No ataque, Palmeiras, Flamengo e Atlético-MG lideram.",
+        "Na defesa, Corinthians, Palmeiras e Internacional.",
+        "Os intervalos são largos para equipes com poucas temporadas.",
+        "A tabela completa está em figuras, com os coeficientes em log e os intervalos.",
+        "E os valores são relativos: não é um ranking absoluto de clubes."
+      ]
+    },
+    {
+      "id": "08-fim",
+      "title": "O que o número significa",
+      "beats": [
+        "Então o ataque não é a média de gols.",
+        "É o quanto a equipe marca acima ou abaixo do esperado, depois de descontar o adversário, o mando e a temporada.",
+        "O modelo não prevê o placar. Estima a taxa esperada.",
+        "Não é um ranking. É uma decomposição. E não é causal.",
+        "É isso que o um vírgula seis do Palmeiras significa."
+      ]
+    }
+  ]
+}

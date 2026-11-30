@@ -1,0 +1,327 @@
+{
+  "total": 216.592,
+  "cenas": [
+    {
+      "id": "01-hook",
+      "titulo": "De onde vem o 1,611?",
+      "audio": "assets/audio/01-hook.wav",
+      "duracao": 12.376,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "No modelo, o ataque do Palmeiras vale um vírgula seis.",
+          "inicio": 0,
+          "duracao": 3.413
+        },
+        {
+          "indice": 2,
+          "texto": "Mas de onde vem esse número?",
+          "inicio": 3.663,
+          "duracao": 1.707
+        },
+        {
+          "indice": 3,
+          "texto": "Ele não é a média de gols.",
+          "inicio": 5.62,
+          "duracao": 1.916
+        },
+        {
+          "indice": 4,
+          "texto": "Vamos seguir uma partida real, linha por linha, até o coeficiente.",
+          "inicio": 7.786,
+          "duracao": 4.04
+        }
+      ]
+    },
+    {
+      "id": "02-partida",
+      "titulo": "A partida vira duas linhas",
+      "audio": "assets/audio/02-partida.wav",
+      "duracao": 28.056,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "A base tem quatro mil quinhentos e cinquenta e nove partidas da Série A, de dois mil e treze a dois mil e vinte e quatro.",
+          "inicio": 0,
+          "duracao": 6.536
+        },
+        {
+          "indice": 2,
+          "texto": "Cada linha da tabela tem temporada, data, mandante, visitante, gols e estádio.",
+          "inicio": 6.786,
+          "duracao": 5.608
+        },
+        {
+          "indice": 3,
+          "texto": "O modelo usa os gols e os identificadores. O resto fica para as análises descritivas.",
+          "inicio": 12.644,
+          "duracao": 5.909
+        },
+        {
+          "indice": 4,
+          "texto": "Cada partida vira duas linhas: os gols do mandante e os gols do visitante.",
+          "inicio": 18.804,
+          "duracao": 4.621
+        },
+        {
+          "indice": 5,
+          "texto": "Vasco um, Portuguesa zero. Até aqui, só o placar.",
+          "inicio": 23.674,
+          "duracao": 3.831
+        }
+      ]
+    },
+    {
+      "id": "03-matriz",
+      "titulo": "A matriz do modelo",
+      "audio": "assets/audio/03-matriz.wav",
+      "duracao": 28.346,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "Para cada linha, o modelo precisa saber quem atacava e quem defendia.",
+          "inicio": 0,
+          "duracao": 4.284
+        },
+        {
+          "indice": 2,
+          "texto": "O ataque entra com mais um. A defesa do adversário entra com menos um.",
+          "inicio": 4.534,
+          "duracao": 4.4
+        },
+        {
+          "indice": 3,
+          "texto": "São trinta e cinco colunas de ataque e trinta e cinco de defesa, porque uma equipe fica de fora como referência.",
+          "inicio": 9.184,
+          "duracao": 6.571
+        },
+        {
+          "indice": 4,
+          "texto": "Mais onze colunas de temporada, porque dois mil e treze é a referência.",
+          "inicio": 16.006,
+          "duracao": 4.156
+        },
+        {
+          "indice": 5,
+          "texto": "Mais intercepto, casa e a interação casa pós-dois mil e dezenove. Total: oitenta e quatro coeficientes.",
+          "inicio": 20.412,
+          "duracao": 7.384
+        }
+      ]
+    },
+    {
+      "id": "04-equacao",
+      "titulo": "As duas equações",
+      "audio": "assets/audio/04-equacao.wav",
+      "duracao": 27.452,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "O log da taxa esperada de gols do mandante é o intercepto, mais o ataque da equipe, menos a defesa do adversário.",
+          "inicio": 0,
+          "duracao": 7.024
+        },
+        {
+          "indice": 2,
+          "texto": "Mais a vantagem de casa, a mudança depois de dois mil e dezenove e o efeito da temporada.",
+          "inicio": 7.274,
+          "duracao": 5.201
+        },
+        {
+          "indice": 3,
+          "texto": "O sinal negativo da defesa é o que faz uma boa defesa reduzir o lambda do adversário.",
+          "inicio": 12.725,
+          "duracao": 5.166
+        },
+        {
+          "indice": 4,
+          "texto": "Para o visitante, é o ataque dele, menos a defesa do mandante, mais a temporada.",
+          "inicio": 18.142,
+          "duracao": 5.004
+        },
+        {
+          "indice": 5,
+          "texto": "O log garante que a taxa esperada seja sempre positiva.",
+          "inicio": 23.396,
+          "duracao": 3.506
+        }
+      ]
+    },
+    {
+      "id": "05-irls",
+      "titulo": "Como o modelo aprende",
+      "audio": "assets/audio/05-irls.wav",
+      "duracao": 43.649,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "A verossimilhança poissoniana mede o quão provável são os gols observados, dada a taxa esperada.",
+          "inicio": 0,
+          "duracao": 5.747
+        },
+        {
+          "indice": 2,
+          "texto": "O ajuste é iterativo: o modelo calcula o esperado, mede o resíduo e corrige ataque e defesa.",
+          "inicio": 5.997,
+          "duracao": 6.258
+        },
+        {
+          "indice": 3,
+          "texto": "O IRLS resolve um sistema ponderado; os pesos são o próprio lambda.",
+          "inicio": 12.505,
+          "duracao": 3.808
+        },
+        {
+          "indice": 4,
+          "texto": "Se uma equipe marcou sessenta gols e o modelo esperava cinquenta e cinco, sobram cinco. O ataque sobe.",
+          "inicio": 16.563,
+          "duracao": 6.861
+        },
+        {
+          "indice": 5,
+          "texto": "Se esperava sessenta e dois, o ataque desce. E o processo se repete até convergir.",
+          "inicio": 23.674,
+          "duracao": 5.55
+        },
+        {
+          "indice": 6,
+          "texto": "A dispersão de Pearson fica em zero vírgula nove dois cinco, perto de um. Não há evidência de superdispersão.",
+          "inicio": 29.474,
+          "duracao": 6.908
+        },
+        {
+          "indice": 7,
+          "texto": "Os erros padrão são cluster-robustos por partida, porque os dois placares do mesmo jogo são correlacionados.",
+          "inicio": 36.632,
+          "duracao": 6.467
+        }
+      ]
+    },
+    {
+      "id": "06-coeficientes",
+      "titulo": "Os coeficientes",
+      "audio": "assets/audio/06-coeficientes.wav",
+      "duracao": 28.909,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "No fim, o ataque do Palmeiras fica um vírgula seis: cerca de sessenta e um por cento acima da referência.",
+          "inicio": 0,
+          "duracao": 6.246
+        },
+        {
+          "indice": 2,
+          "texto": "O intervalo vai de um vírgula três sete a um vírgula nove.",
+          "inicio": 6.496,
+          "duracao": 3.251
+        },
+        {
+          "indice": 3,
+          "texto": "A defesa do Corinthians fica zero vírgula seis nove: o adversário marca cerca de trinta e um por cento menos.",
+          "inicio": 9.997,
+          "duracao": 6.339
+        },
+        {
+          "indice": 4,
+          "texto": "O intervalo do Corinthians vai de zero vírgula seis a zero vírgula oito.",
+          "inicio": 16.586,
+          "duracao": 3.843
+        },
+        {
+          "indice": 5,
+          "texto": "A referência é o América-MG, com ataque e defesa iguais a zero.",
+          "inicio": 20.679,
+          "duracao": 4.365
+        },
+        {
+          "indice": 6,
+          "texto": "Os intervalos são cluster-robustos por partida.",
+          "inicio": 25.294,
+          "duracao": 3.065
+        }
+      ]
+    },
+    {
+      "id": "07-tabela",
+      "titulo": "A tabela completa",
+      "audio": "assets/audio/07-tabela.wav",
+      "duracao": 26.042,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "A tabela completa tem trinta e cinco ataques e trinta e cinco defesas.",
+          "inicio": 0,
+          "duracao": 4.841
+        },
+        {
+          "indice": 2,
+          "texto": "No ataque, Palmeiras, Flamengo e Atlético-MG lideram.",
+          "inicio": 5.091,
+          "duracao": 3.379
+        },
+        {
+          "indice": 3,
+          "texto": "Na defesa, Corinthians, Palmeiras e Internacional.",
+          "inicio": 8.72,
+          "duracao": 3.135
+        },
+        {
+          "indice": 4,
+          "texto": "Os intervalos são largos para equipes com poucas temporadas.",
+          "inicio": 12.105,
+          "duracao": 3.762
+        },
+        {
+          "indice": 5,
+          "texto": "A tabela completa está em figuras, com os coeficientes em log e os intervalos.",
+          "inicio": 16.116,
+          "duracao": 4.899
+        },
+        {
+          "indice": 6,
+          "texto": "E os valores são relativos: não é um ranking absoluto de clubes.",
+          "inicio": 21.266,
+          "duracao": 4.226
+        }
+      ]
+    },
+    {
+      "id": "08-fim",
+      "titulo": "O que o número significa",
+      "audio": "assets/audio/08-fim.wav",
+      "duracao": 21.763,
+      "beats": [
+        {
+          "indice": 1,
+          "texto": "Então o ataque não é a média de gols.",
+          "inicio": 0,
+          "duracao": 2.426
+        },
+        {
+          "indice": 2,
+          "texto": "É o quanto a equipe marca acima ou abaixo do esperado, depois de descontar o adversário, o mando e a temporada.",
+          "inicio": 2.676,
+          "duracao": 6.641
+        },
+        {
+          "indice": 3,
+          "texto": "O modelo não prevê o placar. Estima a taxa esperada.",
+          "inicio": 9.567,
+          "duracao": 3.82
+        },
+        {
+          "indice": 4,
+          "texto": "Não é um ranking. É uma decomposição. E não é causal.",
+          "inicio": 13.637,
+          "duracao": 4.249
+        },
+        {
+          "indice": 5,
+          "texto": "É isso que o um vírgula seis do Palmeiras significa.",
+          "inicio": 18.136,
+          "duracao": 3.077
+        }
+      ]
+    }
+  ]
+}
