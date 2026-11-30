@@ -7,6 +7,8 @@ vantagem de casa. A mudança pós-2019 entra como interação `home × post`.
 Saídas:
   data/processed/poisson_summary.json
   figuras/tab_poisson.csv
+  figuras/tab_ataque_defesa.csv
+  figuras/tab_ataque_defesa.md
 """
 from __future__ import annotations
 
@@ -23,6 +25,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 BASE = RAIZ / "data" / "processed" / "matches_processed_2013_2024.csv"
 RESUMO = RAIZ / "data" / "processed" / "poisson_summary.json"
 TABELA = RAIZ / "figuras" / "tab_poisson.csv"
+ATAQUE_DEFESA_CSV = RAIZ / "figuras" / "tab_ataque_defesa.csv"
+ATAQUE_DEFESA_MD = RAIZ / "figuras" / "tab_ataque_defesa.md"
 
 
 def _desenho(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, list[str], np.ndarray]:
@@ -125,6 +129,66 @@ def _multiplicativo(beta: float, se: float) -> dict:
             "hi": float(np.exp(beta + 1.96 * se) - 1)}
 
 
+def _tabela_ataque_defesa(df: pd.DataFrame, beta: np.ndarray, se: np.ndarray,
+                          nomes: list[str]) -> pd.DataFrame:
+    """Coeficientes de ataque e defesa, relativos à equipe de referência."""
+    times = sorted(set(df["home_team"]) | set(df["away_team"]))
+    ref = times[0]
+    idx = {nome: i for i, nome in enumerate(nomes)}
+    linhas = []
+    for time in times:
+        if time == ref:
+            linhas.append({
+                "equipe": time, "referencia": True,
+                "ataque_log": 0.0, "ataque_se": 0.0,
+                "ataque_mult": 1.0, "ataque_mult_lo": 1.0,
+                "ataque_mult_hi": 1.0,
+                "defesa_log": 0.0, "defesa_se": 0.0,
+                "defesa_mult": 1.0, "defesa_mult_lo": 1.0,
+                "defesa_mult_hi": 1.0,
+            })
+            continue
+        ia, idd = idx[f"ataque_{time}"], idx[f"defesa_{time}"]
+        a, sa = float(beta[ia]), float(se[ia])
+        d, sd = float(beta[idd]), float(se[idd])
+        linhas.append({
+            "equipe": time, "referencia": False,
+            "ataque_log": a, "ataque_se": sa,
+            "ataque_mult": float(np.exp(a)),
+            "ataque_mult_lo": float(np.exp(a - 1.96 * sa)),
+            "ataque_mult_hi": float(np.exp(a + 1.96 * sa)),
+            "defesa_log": d, "defesa_se": sd,
+            "defesa_mult": float(np.exp(-d)),
+            "defesa_mult_lo": float(np.exp(-d - 1.96 * sd)),
+            "defesa_mult_hi": float(np.exp(-d + 1.96 * sd)),
+        })
+    return pd.DataFrame(linhas)
+
+
+def _markdown_ataque_defesa(tab: pd.DataFrame) -> str:
+    """Tabela legível; a CSV mantém os coeficientes em escala log."""
+    def fmt(x: float) -> str:
+        return f"{x:.3f}".replace(".", ",")
+
+    linhas = [
+        "| Equipe | Ataque (exp a) | IC 95% | Defesa (exp −d) | IC 95% |",
+        "|---|---:|---|---:|---|",
+    ]
+    for row in tab.itertuples():
+        if row.referencia:
+            linhas.append(
+                f"| {row.equipe} | 1,000 (ref.) | — | 1,000 (ref.) | — |"
+            )
+        else:
+            linhas.append(
+                f"| {row.equipe} | {fmt(row.ataque_mult)} | "
+                f"{fmt(row.ataque_mult_lo)}–{fmt(row.ataque_mult_hi)} | "
+                f"{fmt(row.defesa_mult)} | "
+                f"{fmt(row.defesa_mult_lo)}–{fmt(row.defesa_mult_hi)} |"
+            )
+    return "\n".join(linhas) + "\n"
+
+
 def decomposicao_variancia(df: pd.DataFrame) -> dict:
     """Decomposição one-way da HA por equipe-temporada (entre vs dentro)."""
     ts = team_season_features(df)
@@ -185,9 +249,27 @@ def main() -> None:
          **resumo["casa_pos2019"]},
     ]
     pd.DataFrame(linhas).round(6).to_csv(TABELA, index=False)
+    ATAQUE_DEFESA_CSV.parent.mkdir(parents=True, exist_ok=True)
+    tab = _tabela_ataque_defesa(df, beta, se, nomes)
+    ATAQUE_DEFESA_CSV.write_text(
+        tab.round(6).to_csv(index=False), encoding="utf-8"
+    )
+    ATAQUE_DEFESA_MD.write_text(
+        "# Ataque e defesa estimados — Poisson 2013–2024\n\n"
+        "Valores relativos à equipe de referência **America-MG** "
+        "(`a = d = 0`). Ataque > 1 significa mais gols que a referência "
+        "contra a mesma defesa; defesa < 1 significa que o adversário "
+        "marca menos. Coeficientes parciais, controlando casa/fora, "
+        "temporada e adversário. IC 95% cluster-robusto por partida; "
+        "valores descritivos, não um ranking absoluto.\n\n"
+        + _markdown_ataque_defesa(tab),
+        encoding="utf-8",
+    )
     print(json.dumps(resumo, ensure_ascii=False, indent=2))
     print(f"-> {RESUMO}")
     print(f"-> {TABELA}")
+    print(f"-> {ATAQUE_DEFESA_CSV}")
+    print(f"-> {ATAQUE_DEFESA_MD}")
 
 
 if __name__ == "__main__":
