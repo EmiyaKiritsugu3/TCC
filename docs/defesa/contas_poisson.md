@@ -41,6 +41,33 @@ d_Vasco = +0,0212
 θ_2013 = 0   (temporada de referência)
 ```
 
+### 2.1 De onde saíram esses números
+
+O CSV não tem `μ`, `γ`, `a_Vasco`... Esses valores são o `beta` final do IRLS. O modelo começa com todos os coeficientes iguais a zero, exceto o intercepto, que começa em `log(média de gols) = 0,1687`.
+
+A cada iteração, ele calcula `λ = exp(Xβ)`, mede `y − λ` e resolve um sistema ponderado que atualiza os 84 coeficientes. Para os seis coeficientes da partida, o caminho é:
+
+```text
+iter      μ        γ        a_Vasco   d_Port    a_Port    d_Vasco
+0      0,1687    0         0         0         0         0
+1     -0,0725    0,4375    0,0755    0,1334    0,2525    0,0222
+2     -0,1418    0,4477    0,0957    0,1213    0,2762    0,0212
+3     -0,1441    0,4482    0,0967    0,1208    0,2773    0,0212
+4     -0,1441    0,4482    0,0967    0,1207    0,2773    0,0212
+5     convergiu
+```
+
+O critério de parada é `max|β_novo − β_antigo| < 1e-9`. O IRLS converge em 5 iterações.
+
+No ótimo, os totais de Vasco e Portuguesa fecham:
+
+| Equipe | Marcados obs. | Marcados esp. | Sofridos obs. | Sofridos esp. |
+|---|---:|---:|---:|---:|
+| Vasco | 319 | 319,000 | 418 | 418,000 |
+| Portuguesa | 50 | 50,000 | 46 | 46,000 |
+
+Esses totais são o que define os coeficientes: não são um número escolhido, são o valor que zera a soma dos resíduos de cada equipe.
+
 Como 2013 é a temporada de referência e o jogo é antes de 2019:
 
 ```text
@@ -112,6 +139,32 @@ d_Corinthians = +0,3686
 
 É o **0,692** da tabela: o adversário marca cerca de **30,8% menos** que contra a defesa de referência.
 
+### 4.1 O que é `ln`
+
+`ln` é o logaritmo natural, na base `e ≈ 2,71828`. Ele é o inverso do `exp`:
+
+```text
+ln(x) = y   ⇔   e^y = x
+exp(ln(x)) = x
+```
+
+Aqui:
+
+```text
+46 / 51,904 = 0,8863
+ln(0,8863) = −0,1207
+exp(−0,1207) = 0,8863
+```
+
+O modelo tem `−d` no expoente. Por isso:
+
+```text
+−d_Portuguesa = −0,1207
+d_Portuguesa = +0,1207
+```
+
+O sinal positivo indica boa defesa: ela reduz o `λ` do adversário. O `ln` é usado porque o modelo é multiplicativo nos gols e aditivo no log; ele converte o multiplicador de volta no coeficiente.
+
 ## 5. Mais equipes, mesma conta
 
 | Equipe | Fator | Gols observados | Base sem o fator | Razão | Coeficiente | Multiplicador |
@@ -122,11 +175,20 @@ d_Corinthians = +0,3686
 | Portuguesa | ataque | 50 | 37,891 | 1,3196 | 0,2773 | 1,320 |
 | Corinthians | defesa | 435 | 628,872 | 0,6917 | 0,3686 | 0,692 |
 
+As contas de Vasco e Portuguesa:
+
+```text
+a_Vasco      = ln(319 / 289,608)  = ln(1,1015) = 0,0967
+a_Portuguesa = ln(50 / 37,891)    = ln(1,3196) = 0,2773
+d_Portuguesa = −ln(46 / 51,904)   = −ln(0,8863) = 0,1207
+d_Vasco      = −ln(418 / 426,957) = −ln(0,9790) = 0,0212
+```
+
 Para ataque: `a = ln(observado / base)`. Para defesa: `d = −ln(sofridos / base)`.
 
 ## 6. Por que o modelo “itera”
 
-O `a_Palmeiras` não é calculado sozinho. A base de 397,812 depende das defesas dos adversários, do mando, da temporada e do nível geral. Quando o `a_Palmeiras` muda, os outros coeficientes também se ajustam.
+O `a_Palmeiras` não é calculado sozinho. A base de 397,812 depende das defesas dos adversários, do mando, da temporada e do nível geral. Quando o `a_Palmeiras` muda, os outros coeficientes também se ajustam. A tabela da seção 2.1 mostra esse caminho para os coeficientes da partida Vasco × Portuguesa.
 
 O modelo resolve **84 equações ao mesmo tempo**:
 
