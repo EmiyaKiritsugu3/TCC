@@ -7,6 +7,7 @@
 
 - [`artigo/en/`](artigo/en/) — artigo em inglês (Markdown, DOCX e PDF).
 - [`artigo/pt/`](artigo/pt/) — artigo em português (Markdown, DOCX e PDF).
+- [`artigo/latex/`](artigo/latex/) — versão LaTeX do artigo em português, com fórmulas, tabelas e figuras tipografadas.
 - [`artigo/abnt/`](artigo/abnt/) — artigo ABNT, capa, folha de rosto e pacote completo.
 - [`artigo/resumo/`](artigo/resumo/) — resumo para o orientador.
 

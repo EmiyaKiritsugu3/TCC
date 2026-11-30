@@ -12,6 +12,7 @@ __pycache__/
 !apresentacao/apresentacao_5min_2013_2024.pdf
 !docs/artigo/en/artigo_2013_2024.pdf
 !docs/artigo/pt/artigo_2013_2024_pt.pdf
+!docs/artigo/latex/artigo_2013_2024.pdf
 !docs/artigo/abnt/artigo_2013_2024_abnt.pdf
 !docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf
 !docs/artigo/abnt/capa_folha_rosto_artigo.pdf
@@ -62,3 +63,8 @@ tools/viva_voz/.venv/
 tools/viva_voz/models/
 tools/viva_voz/audio/
 tools/viva_voz/respostas/
+
+# Artefatos do build LaTeX
+docs/artigo/latex/*.log
+docs/artigo/latex/*.aux
+docs/artigo/latex/*.out
