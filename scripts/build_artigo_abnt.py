@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Gera o artigo 2013–2024 em formato ABNT (DOCX e PDF).
+"""Gera o artigo 2013–2024 em formato ABNT (DOCX).
 
 Entrada: docs/artigo/abnt/artigo_2013_2024_abnt.md
-Saídas: docs/artigo/abnt/artigo_2013_2024_abnt.docx e .pdf
+Saída: docs/artigo/abnt/artigo_2013_2024_abnt.docx
+
+O PDF final não sai daqui: ele é renderizado em LaTeX por
+`scripts/build_latex.py`, para que o DOCX não sobrescreva a versão oficial.
 
 Formato: A4, margens 3 cm (superior/esquerda) e 2 cm (inferior/direita),
 Times New Roman 12, espaçamento 1,5, recuo de primeira linha 1,25 cm,
@@ -12,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import subprocess
 from pathlib import Path
 
 from docx import Document
@@ -182,11 +184,7 @@ def main(argv: list[str] | None = None) -> None:
     saida.parent.mkdir(parents=True, exist_ok=True)
     doc.save(saida)
     print(f"gravado em: {saida}")
-    subprocess.run(
-        ["libreoffice", "--headless", "--convert-to", "pdf",
-         "--outdir", str(saida.parent), str(saida)],
-        check=True,
-    )
+    print("PDF final: python3 scripts/build_latex.py --completo")
 
 
 if __name__ == "__main__":

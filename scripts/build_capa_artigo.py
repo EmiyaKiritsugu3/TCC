@@ -18,7 +18,7 @@ from docx.shared import Cm, Pt
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "docs" / "artigo" / "abnt" / "capa_folha_rosto_artigo.docx"
-ARTIGO = RAIZ / "docs" / ".build" / "artigo_2013_2024_abnt_p4.pdf"
+ARTIGO = RAIZ / "docs" / "artigo" / "abnt" / "artigo_2013_2024_abnt.pdf"
 COMPLETO = RAIZ / "docs" / "artigo" / "abnt" / "artigo_2013_2024_abnt_completo.pdf"
 
 TITULO = ("VANTAGEM DE JOGAR EM CASA NA SÉRIE A: UMA ANÁLISE BASEADA "

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Gera o artigo 2013–2024 em DOCX e PDF (layout de manuscrito).
+"""Gera o artigo 2013–2024 em DOCX (layout de manuscrito).
 
 Entrada: docs/artigo/en/artigo_2013_2024.md e docs/artigo/pt/artigo_2013_2024_pt.md
-Saídas: docs/artigo/en/artigo_2013_2024.docx e .pdf; docs/artigo/pt/artigo_2013_2024_pt.docx e .pdf
+Saída: docs/artigo/en/artigo_2013_2024.docx e docs/artigo/pt/artigo_2013_2024_pt.docx
+
+O PDF final não sai daqui: ele é renderizado em LaTeX por
+`scripts/build_latex.py`, para que o DOCX não sobrescreva a versão oficial.
 """
 from __future__ import annotations
 
 import argparse
 import re
-import subprocess
 from pathlib import Path
 
 from docx import Document
@@ -160,11 +162,7 @@ def main(argv: list[str] | None = None) -> None:
     saida.parent.mkdir(parents=True, exist_ok=True)
     doc.save(saida)
     print(f"gravado em: {saida}")
-    subprocess.run(
-        ["libreoffice", "--headless", "--convert-to", "pdf",
-         "--outdir", str(saida.parent), str(saida)],
-        check=True,
-    )
+    print("PDF final: python3 scripts/build_latex.py")
 
 
 if __name__ == "__main__":

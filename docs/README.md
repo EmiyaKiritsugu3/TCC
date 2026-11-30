@@ -1,13 +1,14 @@
 # Documentação do TCC
 
 Índice da pasta `docs/`. A entrega atual é o artigo 2013–2024; o material de
-2006–2024 está no arquivo.
+2006–2024 está no arquivo. Os PDFs finais do artigo são renderizados em LaTeX;
+o Markdown permanece como texto de trabalho.
 
 ## Entrega atual — artigo 2013–2024
 
 - [`artigo/en/`](artigo/en/) — artigo em inglês (Markdown, DOCX e PDF).
 - [`artigo/pt/`](artigo/pt/) — artigo em português (Markdown, DOCX e PDF).
-- [`artigo/latex/`](artigo/latex/) — versão LaTeX do artigo em português, com fórmulas, tabelas e figuras tipografadas.
+- [`artigo/latex/`](artigo/latex/) — fontes LaTeX das versões PT, EN e ABNT; os PDFs finais são renderizados daqui.
 - [`artigo/abnt/`](artigo/abnt/) — artigo ABNT, capa, folha de rosto e pacote completo.
 - [`artigo/resumo/`](artigo/resumo/) — resumo para o orientador.
 

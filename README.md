@@ -112,13 +112,13 @@ python3 -m streamlit run app.py
 O dashboard continua usando a base 2006–2024 por padrão; as variáveis
 `TCC_PROCESSED` e `TCC_QUALITY` selecionam o recorte sem alterar o código.
 
-O artigo é escrito em inglês (2013–2024); `docs/artigo/en/artigo_2013_2024.md` é a fonte
-editável e `build_artigo.py` gera `.docx` e `.pdf`. A versão em português usa
-`docs/artigo/pt/artigo_2013_2024_pt.md`:
+O artigo é escrito em inglês (2013–2024); `docs/artigo/en/artigo_2013_2024.md` é o
+texto de trabalho e `build_artigo.py` gera `.docx`. Os PDFs finais das três versões
+(PT, EN e ABNT) são renderizados em LaTeX a partir de `docs/artigo/latex/`:
 
 ```bash
-PYTHONPATH=src python3 scripts/build_artigo.py        # inglês
-PYTHONPATH=src python3 scripts/build_artigo.py --pt   # português
+python3 scripts/build_latex.py                 # PT, EN e ABNT
+python3 scripts/build_latex.py --completo      # inclui o pacote ABNT com pré-textuais
 ```
 
 O resumo para o orientador fica em `docs/artigo/resumo/resumo_artigo_orientador.pdf`.

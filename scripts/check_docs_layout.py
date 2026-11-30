@@ -16,6 +16,9 @@ ESPERADOS = [
     "docs/artigo/pt/artigo_2013_2024_pt.md",
     "docs/artigo/abnt/artigo_2013_2024_abnt.md",
     "docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf",
+    "docs/artigo/latex/artigo_2013_2024_pt.tex",
+    "docs/artigo/latex/artigo_2013_2024_en.tex",
+    "docs/artigo/latex/artigo_2013_2024_abnt.tex",
     "docs/artigo/resumo/resumo_artigo_orientador.md",
     "docs/defesa/guia_estudo_banca.md",
     "docs/defesa/matematica_para_defesa.md",
@@ -95,7 +98,7 @@ BUILDERS = {
     },
     "scripts/build_capa_artigo.py": {
         "SAIDA": ("docs", "artigo", "abnt"),
-        "ARTIGO": ("docs", ".build"),
+        "ARTIGO": ("docs", "artigo", "abnt"),
         "COMPLETO": ("docs", "artigo", "abnt"),
     },
     "scripts/build_resumo_artigo.py": {

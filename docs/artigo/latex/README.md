@@ -1,11 +1,15 @@
 # Artigo em LaTeX
 
-Versão tipográfica do artigo em português (2013–2024), com equações
-renderizadas, tabelas e figuras.
+Fontes canônicas da renderização final do artigo 2013–2024, nas três versões.
+O Markdown em `docs/artigo/{pt,en,abnt}/` continua como texto de trabalho; os
+PDFs oficiais saem daqui.
 
-- Fonte: `artigo_2013_2024.tex`
-- PDF: `artigo_2013_2024.pdf` (A4, 14 p.)
-- Script: `scripts/build_latex.py`
+| Versão | Fonte | PDF final |
+|---|---|---|
+| Português | `artigo_2013_2024_pt.tex` | `docs/artigo/pt/artigo_2013_2024_pt.pdf` |
+| Inglês | `artigo_2013_2024_en.tex` | `docs/artigo/en/artigo_2013_2024.pdf` |
+| ABNT | `artigo_2013_2024_abnt.tex` | `docs/artigo/abnt/artigo_2013_2024_abnt.pdf` |
+| ABNT completo | ABNT + `capa_folha_rosto_artigo.pdf` | `docs/artigo/abnt/artigo_2013_2024_abnt_completo.pdf` |
 
 ## Como compilar
 
@@ -13,19 +17,21 @@ renderizadas, tabelas e figuras.
 # uma vez
 sudo pacman -S --needed tectonic
 
-# sempre que o .tex mudar
+# todas as versões
 python3 scripts/build_latex.py
+
+# uma versão
+python3 scripts/build_latex.py --target pt
+python3 scripts/build_latex.py --target en
+python3 scripts/build_latex.py --target abnt
+
+# ABNT + capa, folha de rosto e folha de avaliação
+python3 scripts/build_latex.py --target abnt --completo
 ```
 
 O Tectonic é autocontido: baixa apenas os pacotes que o documento usa, sem
-exigir TeX Live completo. O script também aceita `TECTONIC=/caminho/do/binario`.
-
-## Relação com o Markdown
-
-O texto canônico continua em `docs/artigo/pt/artigo_2013_2024_pt.md`, que
-alimenta DOCX e PDF pelo pipeline antigo. Esta versão LaTeX reproduz o mesmo
-conteúdo e os mesmos números; mudanças de texto precisam ser aplicadas nos dois
-arquivos até que o `.tex` seja promovido a fonte única.
+exigir TeX Live completo. O script aceita `TECTONIC=/caminho/do/binario` e
+`--check` para validar o ambiente.
 
 ## Estrutura
 
@@ -33,3 +39,12 @@ arquivos até que o `.tex` seja promovido a fonte única.
 - A4, margens 3/2/3/2 cm, entrelinha 1,5, recuo 1,25 cm (padrão ABNT).
 - `booktabs` nas tabelas, legenda acima; figuras com legenda abaixo.
 - Referências em ordem alfabética, com recuo suspenso.
+- A versão ABNT usa seções primárias em caixa alta, citações AUTOR (ano),
+  referências NBR 6023, abstract e fonte sob cada figura.
+
+## Relação com o Markdown
+
+O `.tex` reproduz o conteúdo e os números do Markdown correspondente. Ao mudar
+o texto, atualize os dois: o Markdown alimenta o DOCX e o `.tex` gera o PDF
+final. `scripts/build_artigo.py` e `scripts/build_artigo_abnt.py` continuam
+existindo apenas para o DOCX.
