@@ -16,6 +16,7 @@
 - [`defesa/guia_banca_essencial.md`](defesa/guia_banca_essencial.md) — versão essencial de 2 páginas.
 - [`defesa/cartao_formulas.md`](defesa/cartao_formulas.md) — cartão de fórmulas de 1 página.
 - [`defesa/matematica_para_defesa.md`](defesa/matematica_para_defesa.md) — fórmulas e métodos para a arguição.
+- [`defesa/contas_poisson.md`](defesa/contas_poisson.md) — contas passo a passo do Poisson, dos gols brutos aos coeficientes.
 
 ## Dados e validação
 
