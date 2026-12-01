@@ -204,13 +204,15 @@ Results are derived from the score: a win earns three points, a draw one, and
 a loss zero. The Pollard index (Pollard, 1986; Matos, Amaro and Pollard,
 2020) for season $t$ is
 \begin{equation}
-  HA_t = 100 \times \frac{P^H_t}{P^H_t + P^A_t},
+  HA_t = 100 \times \frac{P_{H,t}}{P_{H,t} + P_{A,t}},
 \end{equation}
-where $P^H_t$ and $P^A_t$ are the total points won by home and away teams in
-season $t$. A value of 50 indicates neutrality; values above 50 indicate a
-home advantage. We also use the team-season home advantage $HA_{it}$,
-defined as home points per game minus away points per game, which is the unit
-of the heterogeneity analysis.
+where $P_{H,t}$ and $P_{A,t}$ are the total points won, respectively, by home
+and away teams in season $t$. Because a match distributes three points when
+won and two when drawn, the denominator is the total number of points actually
+awarded in the season. A value of 50 indicates neutrality; values above 50
+indicate a home advantage. We also use the team-season home advantage,
+$HA_{it}$, defined as home points per game minus away points per game, which is
+the unit of the heterogeneity analysis.
 
 Table~\ref{tab:descriptives} reports the season-level descriptives. Home
 teams won 48.4\% of matches, draws accounted for 26.9\%, and away teams won

@@ -52,9 +52,9 @@ O público está disponível para 4.555 de 4.559 partidas (99,9%). Há 628 regis
 
 Os resultados são derivados do placar: vitória vale três pontos, empate vale um e derrota vale zero. O índice de Pollard (POLLARD, 1986; MATOS; AMARO; POLLARD, 2020) para a temporada t é
 
-`HA_t = 100 × P^H_t / (P^H_t + P^A_t)`
+`HA_t = 100 × P_H,t / (P_H,t + P_A,t)`
 
-em que P^H_t e P^A_t são os pontos totais conquistados por mandantes e visitantes na temporada t. Um valor de 50 indica neutralidade; valores acima de 50 indicam vantagem de casa. Também usamos a vantagem por equipe-temporada HA_it = pontos por jogo em casa_it − pontos por jogo fora_it, que é a unidade da análise de heterogeneidade.
+em que P_H,t e P_A,t são os pontos totais conquistados, respectivamente, por mandantes (*home*) e visitantes (*away*) na temporada t. Como cada partida distribui três pontos em caso de vitória e dois em caso de empate, o denominador é o total de pontos efetivamente atribuídos na temporada. Um valor de 50 indica neutralidade; valores acima de 50 indicam vantagem de casa. Também usamos a vantagem por equipe-temporada, HA_it, definida como os pontos por jogo em casa_it − pontos por jogo fora_it, que é a unidade da análise de heterogeneidade.
 
 A Tabela 1 reporta as estatísticas descritivas por temporada. Os mandantes venceram 48,4% das partidas, os empates representaram 26,9% e os visitantes venceram 24,7%. A média de gols foi 1,41 para os mandantes e 0,96 para os visitantes. O índice de Pollard agregado foi 63,0% (IC 95% 61,7–64,3), 13,0 pontos percentuais acima da neutralidade.
 

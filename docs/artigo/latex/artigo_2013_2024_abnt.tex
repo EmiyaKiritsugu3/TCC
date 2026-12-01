@@ -241,13 +241,16 @@ licenciados em MIT.
 Os resultados são derivados do placar: vitória vale três pontos, empate vale
 um e derrota vale zero. O índice de Pollard (POLLARD, 1986; MATOS; AMARO; POLLARD, 2020) para a temporada $t$ é
 \begin{equation}
-  HA_t = 100 \times \frac{P^H_t}{P^H_t + P^A_t},
+  HA_t = 100 \times \frac{P_{H,t}}{P_{H,t} + P_{A,t}},
 \end{equation}
-em que $P^H_t$ e $P^A_t$ são os pontos totais conquistados por mandantes e
-visitantes na temporada $t$. Um valor de 50 indica neutralidade; valores acima
-de 50 indicam vantagem de casa. Também usamos a vantagem por equipe-temporada
-$HA_{it}$, definida como os pontos por jogo em casa menos os pontos por jogo
-fora, que é a unidade da análise de heterogeneidade.
+em que $P_{H,t}$ e $P_{A,t}$ são os pontos totais conquistados, respectivamente,
+por mandantes (\emph{home}) e visitantes (\emph{away}) na temporada $t$. Como
+cada partida distribui três pontos em caso de vitória e dois em caso de empate,
+o denominador é o total de pontos efetivamente atribuídos na temporada. Um valor
+de 50 indica neutralidade; valores acima de 50 indicam vantagem de casa. Também
+usamos a vantagem por equipe-temporada, $HA_{it}$, definida como os pontos por
+jogo em casa menos os pontos por jogo fora, que é a unidade da análise de
+heterogeneidade.
 
 A Tabela~\ref{tab:descritivas} reporta as estatísticas descritivas por
 temporada. Os mandantes venceram 48,4\% das partidas, os empates
