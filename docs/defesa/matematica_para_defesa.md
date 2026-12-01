@@ -43,7 +43,7 @@ Pollard = 100 × P_H / (P_H + P_A)
 ### O que significa
 
 - **50%**: mandante e visitante ficaram com a mesma parcela dos pontos.
-- **63,0%**: o mandante ficou com 63% dos pontos, 13,0 p.p. acima da neutralidade.
+- **63,0%**: o mandante ficou com 63,0% dos pontos, 13,0 p.p. acima da neutralidade.
 - **100%**: o mandante venceu tudo.
 - **0%**: o visitante venceu tudo.
 
@@ -211,7 +211,7 @@ ICC = σ²_u / (σ²_u + σ²_e)
 
 ### O que significa
 
-Apenas 2,2% da variância da vantagem por equipe-temporada está **entre equipes**. A maior parte é variação equipe-temporada. A vantagem é predominantemente um fenômeno da liga, não um traço permanente de clube.
+Apenas 2,2% da variância da vantagem por equipe-temporada está **entre equipes**. A maior parte é variação equipe-temporada. A vantagem é predominantemente um fenômeno da liga; a decomposição **não** permite afirmar que seja um traço permanente de clube.
 
 ### O que não significa
 
@@ -237,7 +237,7 @@ D_ijt = β_0 + β_1·Post_t + α_i + α_j + ε_ijt
 - `D_ijt`: diferença de cartões amarelos casa−fora.
 - `Post_t = 1` para 2020.
 - `α_i`, `α_j`: efeitos fixos de mandante e visitante.
-- `β_1`: coeficiente de diferença-em-diferenças; mede a mudança adicional da diferença casa−fora em 2020, relativamente à mudança de 2019, sob a hipótese de tendências paralelas. A leitura causal exige essa hipótese, que não é testada aqui.
+- `β_1`: coeficiente de diferença-em-diferenças; mede a mudança adicional da diferença casa−fora em 2020, relativamente à mudança de 2019, sob a hipótese de tendências paralelas. A amostra é restrita a 2019–2020 (`n = 760`); a leitura causal exige essa hipótese, que não é testada aqui.
 
 ### Resultado
 
@@ -359,7 +359,7 @@ Dispersão de Pearson próxima de 1, erros cluster-robustos, e a comparação co
 1. Calcule o Pollard de 5 vitórias, 3 empates e 2 derrotas do mandante.
 2. Explique por que `exp(0,448) − 1 = 56,5%`.
 3. Explique por que `exp(−0,128) − 1 = −12,0%`.
-4. Calcule o ICC com `σ²_u = 0,004` e `σ²_e = 0,170`.
+4. Calcule o ICC com `σ²_u = 0,0039` e `σ²_e = 0,1702`.
 5. Explique a diferença entre “queda de 4,0 p.p.” e “queda de 12,0%”.
 
 Se você conseguir fazer essas cinco sem olhar, a parte matemática da defesa está coberta.

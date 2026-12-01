@@ -22,6 +22,7 @@ ESPERADOS = [
     "docs/artigo/resumo/resumo_artigo_orientador.md",
     "docs/defesa/guia_estudo_banca.md",
     "docs/defesa/matematica_para_defesa.md",
+    "docs/defesa/matematica_para_defesa.tex",
     "docs/dados/data_dictionary.md",
     "docs/dados/validacao_cruzada_2013_2024.md",
     "docs/orientacao/decisoes_orientador.md",

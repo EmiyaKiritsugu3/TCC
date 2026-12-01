@@ -1,0 +1,718 @@
+% Matemática mínima para defender o artigo
+% Guia de estudo — versão LaTeX (fonte canônica do PDF final).
+%
+% Compilação:
+%   python3 scripts/build_matematica.py
+% ou:
+%   tectonic -X compile matematica_para_defesa.tex
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm,top=2.6cm,bottom=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=endash,
+  justification=justified,
+  singlelinecheck=false
+}
+
+\definecolor{verde}{HTML}{0B6B4F}
+\definecolor{verdeclaro}{HTML}{EAF4EF}
+\definecolor{ambar}{HTML}{8A5A00}
+\definecolor{ambarclaro}{HTML}{FBF3E2}
+\definecolor{vermelho}{HTML}{9B2C2C}
+\definecolor{vermelhoclaro}{HTML}{FBEDED}
+\definecolor{cinza}{HTML}{5B665F}
+
+\newtcolorbox{fala}{
+  enhanced, breakable,
+  colback=verde!4, colframe=verde,
+  colbacktitle=verde, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Frase de defesa}, fonttitle=\small
+}
+
+\newtcolorbox{naoprove}{
+  enhanced, breakable,
+  colback=vermelho!3, colframe=vermelho!75,
+  colbacktitle=vermelho!75, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries O que não prova}, fonttitle=\small
+}
+
+\newtcolorbox{cuidado}{
+  enhanced, breakable,
+  colback=ambar!4, colframe=ambar!80,
+  colbacktitle=ambar!80, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Cuidado}, fonttitle=\small
+}
+
+\newtcolorbox{exemplo}{
+  enhanced, breakable,
+  colback=black!2, colframe=black!35,
+  colbacktitle=black!35, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Exemplo de lousa}, fonttitle=\small
+}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{verde}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.55em}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{verde!85!black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1em}{0.35em}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{cinza}Matemática para a defesa}
+\fancyhead[R]{\small\color{cinza}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\qa}[1]{%
+  \par\medskip\noindent\textbf{#1}\par\nopagebreak
+  \noindent\ignorespaces
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+  {\color{verde}\rule{\textwidth}{1.2pt}}\\[0.7em]
+  {\LARGE\bfseries Matemática mínima para defender o artigo\par}
+  \vspace{0.45em}
+  {\large Vantagem de jogar em casa na Série A (2013--2024)\par}
+  \vspace{0.7em}
+  {\small\color{cinza}Guia de estudo para a banca \textperiodcentered{}
+  versão LaTeX \textperiodcentered{} revisado em 30 de novembro de 2026\par}
+  \vspace{0.7em}
+  {\color{verde}\rule{\textwidth}{1.2pt}}
+\end{center}
+
+\vspace{0.6em}
+
+\begin{tcolorbox}[enhanced, colback=verde!3, colframe=verde!60,
+  boxrule=0.5pt, arc=2pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
+\textbf{Objetivo.} Entender o suficiente para explicar cada fórmula, saber por
+que ela existe, interpretar os números e reconhecer o que ela \emph{não}
+prova. Você não precisa derivar o IRLS, a covariância cluster-robusta ou a
+teoria assintótica do bootstrap. Precisa saber o que esses instrumentos fazem
+e como ler o resultado.
+\end{tcolorbox}
+
+\section{O que você precisa saber --- e o que não precisa}
+
+\textbf{Precisa saber explicar:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=3pt]
+  \item O índice de Pollard.
+  \item O modelo de mudança de nível e a escolha de 2019.
+  \item O modelo de Poisson ataque--defesa, a identificação e a interpretação
+  de \(\exp(\beta)\).
+  \item O ICC como razão de variâncias.
+  \item O DiD de cartões/pênaltis --- se você mantiver essa extensão.
+  \item O que é bootstrap e por que a diferença pré/pós usa cluster de
+  temporada.
+  \item O que é Spearman e por que \(0{,}08 \neq 0{,}41\).
+\end{enumerate}
+
+\textbf{Não precisa saber derivar:}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=3pt]
+  \item IRLS (mínimos quadrados reponderados iterativamente).
+  \item A fórmula completa da covariância cluster-robusta.
+  \item A prova de consistência do bootstrap.
+  \item A verossimilhança completa do Poisson com 84 parâmetros.
+  \item A derivação da distribuição assintótica do ICC.
+\end{itemize}
+
+Se perguntarem, a resposta honesta é:
+\begin{quote}
+``Estimei por máxima verossimilhança via IRLS; a implementação está no script;
+a interpretação não depende de eu derivar o otimizador.''
+\end{quote}
+
+\section{Índice de Pollard}
+
+\subsection*{Fórmula}
+
+\begin{equation}
+  \mathrm{Pollard}_t = 100 \times \frac{P_{H,t}}{P_{H,t} + P_{A,t}},
+\end{equation}
+em que \(P_{H,t}\) são os pontos totais conquistados pelos mandantes
+(\emph{home}) na temporada \(t\) e \(P_{A,t}\) os pontos totais dos visitantes
+(\emph{away}). Cada partida distribui três pontos em caso de vitória e dois em
+caso de empate; o denominador é o total de pontos efetivamente atribuídos na
+temporada. O fator 100 transforma a fração em porcentagem.
+
+\subsection*{O que significa}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item \(50\%\): mandante e visitante ficaram com a mesma parcela dos pontos.
+  \item \(63{,}0\%\): o mandante ficou com 63,0\% dos pontos, 13,0 p.p. acima
+  da neutralidade.
+  \item \(100\%\): o mandante venceu tudo.
+  \item \(0\%\): o visitante venceu tudo.
+\end{itemize}
+
+\begin{exemplo}
+5 vitórias do mandante, 3 empates e 2 vitórias do visitante:
+\[
+P_H = 5(3) + 3(1) = 18, \qquad
+P_A = 2(3) + 3(1) = 9,
+\]
+\[
+\mathrm{Pollard} = 100 \times \frac{18}{27} = 66{,}7\%.
+\]
+O mandante venceu 50\% dos jogos, mas ficou com 66,7\% dos pontos.
+\textbf{Pollard não é taxa de vitória.}
+\end{exemplo}
+
+\begin{naoprove}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item Não controla a qualidade das equipes.
+  \item Não é probabilidade de vitória.
+  \item Não é causal.
+  \item É sensível ao número de empates.
+\end{itemize}
+\end{naoprove}
+
+\begin{fala}
+``O Pollard é a parcela dos pontos que ficou com o mandante. Cinquenta por
+cento é neutralidade; 63\% significa 63\% dos pontos, não 63\% de vitórias.
+É uma medida descritiva; o Poisson entra para separar a qualidade das
+equipes.''
+\end{fala}
+
+\section{Modelo de mudança de nível}
+
+\subsection*{Fórmula}
+
+\begin{equation}
+  y_t = \alpha + \beta \cdot \mathbf{1}(t \ge \tau) + \varepsilon_t,
+\end{equation}
+em que \(y_t\) é o Pollard da temporada \(t\), \(\alpha\) é a média antes da
+quebra, \(\beta\) é a mudança de nível depois da quebra, \(\tau\) é o ano de
+quebra candidato, \(\mathbf{1}(t \ge \tau)\) vale 1 depois do corte e 0 antes,
+e \(\varepsilon_t\) é o erro.
+
+\subsection*{Como o corte é escolhido}
+
+Para cada \(\tau\) candidato, o modelo estima duas médias constantes --- antes
+e depois. O \(\tau\) escolhido é o que \textbf{minimiza a soma dos quadrados
+dos resíduos} (SSE, do inglês \emph{sum of squared errors}), com pelo menos
+três temporadas de cada lado. A Tabela~\ref{tab:cortes} mostra os cortes
+vizinhos ao mínimo.
+
+\begin{table}[htbp]
+\centering
+\caption{Cortes candidatos e soma dos quadrados dos resíduos.}
+\label{tab:cortes}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Corte \(\tau\) & Média pré (\%) & Média pós (\%) & SSE \\
+\midrule
+2017 & 65,53 & 61,71 & 87,74 \\
+2018 & 64,07 & 62,20 & 116,47 \\
+\textbf{2019} & \textbf{64,98} & \textbf{60,98} & \textbf{78,78} \\
+2020 & 64,59 & 60,73 & 83,25 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.35em}
+\begin{minipage}{\textwidth}
+\footnotesize\raggedright
+Nota: médias simples dos 12 valores anuais do Pollard e SSE calculada dentro de
+cada segmento, sem covariáveis adicionais. O mínimo é 2019; 2017, 2018 e 2020
+têm SSE maior. Fonte: \texttt{associations.change\_point}.
+\end{minipage}
+\end{table}
+
+\subsection*{O que significa o resultado}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item Pré: \textbf{65,0\%}.
+  \item Pós: \textbf{61,0\%}.
+  \item Diferença: \textbf{4,0 p.p.}
+  \item IC bootstrap por cluster: \textbf{0,9--6,6} (ou \(-6{,}6\) a
+  \(-0{,}9\) na direção pós \(-\) pré).
+  \item O objeto robusto é a \textbf{diferença entre as médias}, não a data
+  exata.
+  \item 2019 coincide com o VAR; o modelo \textbf{não identifica a causa}.
+\end{itemize}
+
+\begin{fala}
+``O corte não foi escolhido no olho. Eu estimo o ano que minimiza a soma dos
+quadrados dos resíduos, com pelo menos três temporadas de cada lado. O mínimo
+é 2019; 2017, 2018 e 2020 têm SSE maior. Mas o ano é impreciso e coincide com
+o VAR, então não atribuo causalidade.''
+\end{fala}
+
+\section{Modelo de Poisson ataque--defesa}
+
+\subsection{A distribuição}
+
+\begin{equation}
+  \Pr(Y = k) = e^{-\lambda}\,\frac{\lambda^k}{k!},
+  \qquad k = 0,1,2,\dots
+\end{equation}
+em que \(Y\) é o número de gols e \(\lambda\) é o número esperado de gols.
+Na Poisson, \(\mathbb{E}[Y] = \mathrm{Var}(Y) = \lambda\).
+
+O modelo não é usado para prever o placar exato; ele estima a
+\textbf{taxa esperada} de gols.
+
+\subsection{A regressão}
+
+Para o mandante \(i\) contra o visitante \(j\) na temporada \(t\):
+\begin{align}
+  \log \lambda^{H}_{ijt} &= \mu + a_i - d_j + \gamma
+    + \delta \cdot \mathbf{1}(t \ge 2019) + \theta_t, \\
+  \log \lambda^{A}_{ijt} &= \mu + a_j - d_i + \theta_t.
+\end{align}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item \(a_i\): ataque da equipe \(i\).
+  \item \(d_j\): defesa da equipe \(j\); entra com sinal negativo porque uma
+  defesa melhor reduz o \(\lambda\) do adversário.
+  \item \(\gamma\): vantagem de casa antes de 2019.
+  \item \(\delta\): mudança da vantagem de casa depois de 2019.
+  \item \(\theta_t\): efeito fixo de temporada.
+  \item \(\log\): garante que \(\lambda\) seja positivo e transforma somas em
+  multiplicações.
+\end{itemize}
+
+\subsection{Identificação}
+
+Ataque e defesa só são identificados \textbf{relativos}. O artigo usa uma
+equipe de referência com \(a = d = 0\) (no ajuste atual, America-MG; a escolha
+é arbitrária e não afeta o efeito de casa). Os demais parâmetros são relativos
+a ela. Também seria possível impor \(\sum_i a_i = \sum_i d_i = 0\).
+
+Interpretação:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item \(a_i = 0{,}25 \Rightarrow \exp(0{,}25) = 1{,}28\): 28\% mais gols que
+  a referência, contra a mesma defesa.
+  \item \(d_i = 0{,}20 \Rightarrow \exp(-0{,}20) = 0{,}82\): o adversário
+  marca 18\% menos contra essa defesa.
+\end{itemize}
+
+\subsection{Interpretação dos coeficientes}
+
+A Tabela~\ref{tab:coef} repete as estimativas do artigo.
+
+\begin{table}[htbp]
+\centering
+\caption{Coeficientes de casa no modelo de Poisson.}
+\label{tab:coef}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Parâmetro & Coef. (log) & EP & IC 95\% & \(\exp(\beta)-1\) \\
+\midrule
+Casa antes de 2019 (\(\gamma\)) & 0,448 & 0,026 & 0,397--0,500 & \(+56{,}5\%\)\\
+Interação pós-2019 (\(\delta\)) & \(-0{,}128\) & 0,037 &
+\(-0{,}200\) a \(-0{,}056\) & \(-12{,}0\%\)\\
+Casa depois de 2019 (\(\gamma+\delta\)) & 0,320 & 0,026 &
+0,270--0,371 & \(+37{,}7\%\)\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.35em}
+\begin{minipage}{\textwidth}
+\footnotesize\raggedright
+Nota: erros-padrão cluster-robustos por partida. O efeito multiplicativo é
+\(\exp(\beta)-1\). Fonte: \texttt{poisson\_summary.json}, em
+\texttt{data/processed/}.
+\end{minipage}
+\end{table}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item \(\exp(\gamma)-1 = +56{,}5\%\): antes de 2019, os gols esperados do
+  mandante eram 56,5\% maiores que os do visitante, controlando ataque, defesa
+  e temporada.
+  \item \(\exp(\gamma+\delta)-1 = +37{,}7\%\): depois de 2019.
+  \item \(\exp(\delta)-1 = -12{,}0\%\): o multiplicador de gols do mandante
+  caiu 12,0\%.
+  \item O prêmio em pontos percentuais caiu \textbf{18,8 p.p.}
+  (56,5 \(-\) 37,7), uma redução relativa de \textbf{33,3\%}.
+\end{itemize}
+
+\begin{cuidado}
+12,0\% é a queda do \textbf{multiplicador} de gols do mandante, não uma queda
+de 12,0\% no total de gols nem na diferença absoluta casa--fora. O total de
+gols pode até subir; a diferença absoluta depende também do nível das taxas
+esperadas.
+\end{cuidado}
+
+\subsection{Estimação}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item Máxima verossimilhança poissoniana, via IRLS.
+  \item 4.559 partidas \(\rightarrow\) 9.118 observações de gols.
+  \item 84 parâmetros (Tabela~\ref{tab:parametros}).
+  \item Erros-padrão cluster-robustos por partida: os dois placares do mesmo
+  jogo são correlacionados, e o cluster (a partida) absorve essa dependência.
+  \item Dispersão de Pearson \(0{,}925\): próxima de 1; sem evidência de
+  superdispersão.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Contagem de parâmetros do modelo.}
+\label{tab:parametros}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Componente & Parâmetros \\
+\midrule
+Ataques (36 equipes \(-\) 1 referência) & 35 \\
+Defesas (36 equipes \(-\) 1 referência) & 35 \\
+Intercepto & 1 \\
+Efeito de casa & 1 \\
+Interação casa \(\times\) pós-2019 & 1 \\
+Temporadas (12 \(-\) 1) & 11 \\
+\midrule
+Total & 84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A dispersão de Pearson é
+\begin{equation}
+  \phi = \frac{1}{n-p}\sum_{k=1}^{n}
+  \frac{(y_k - \hat{\lambda}_k)^2}{\hat{\lambda}_k} = 0{,}925,
+\end{equation}
+com \(n = 9.118\) observações e \(p = 84\) parâmetros. Valores próximos de 1
+são consistentes com a variância de Poisson; acima de 1, pediriam
+quase-Poisson ou binomial negativa.
+
+\begin{tcolorbox}[enhanced, breakable, colback=black!2, colframe=black!25,
+  boxrule=0.4pt, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Se aprofundarem: o que o IRLS faz}, fonttitle=\small,
+  colbacktitle=black!25, coltitle=white]
+A cada iteração, o IRLS resolve um mínimos quadrados ponderado com pesos
+\(\hat{\lambda}_k\) e resposta de trabalho
+\(z_k = \hat{\eta}_k + (y_k - \hat{\lambda}_k)/\hat{\lambda}_k\), em que
+\(\eta_k = \log \hat{\lambda}_k\). É por isso que o método converge para a
+máxima verossimilhança poissoniana. Você não precisa decorar a atualização;
+precisa saber que ela resolve as mesmas equações de escore da verossimilhança.
+\end{tcolorbox}
+
+\subsection{O que não precisa}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item Não precisa derivar o IRLS.
+  \item Não precisa decorar a matriz de covariância.
+  \item Não precisa defender 84 coeficientes.
+  \item Não precisa dizer que o modelo prevê placares.
+\end{itemize}
+
+\begin{fala}
+``Poisson é um modelo para contagens. Eu trato os gols de cada equipe como
+Poisson com média \(\lambda\); o log de \(\lambda\) depende do ataque da
+equipe, da defesa do adversário, da temporada e do efeito de casa. Uso uma
+equipe de referência para identificar ataque e defesa. O coeficiente de casa
+vira o multiplicador de gols; a interação com pós-2019 testa a mudança. É
+descritivo, não causal.''
+\end{fala}
+
+\section{ICC --- correlação intraclasse}
+
+\subsection*{Fórmula}
+
+\begin{equation}
+  \mathrm{HA}_{it} = \mu + u_i + e_{it},
+  \qquad
+  \rho = \frac{\sigma^2_u}{\sigma^2_u + \sigma^2_e},
+\end{equation}
+em que \(\mathrm{HA}_{it}\) é a vantagem por equipe-temporada (pontos em casa
+menos pontos fora, por jogo), \(u_i\) é o efeito de equipe, \(e_{it}\) é o
+resíduo equipe-temporada, \(\sigma^2_u\) é a variância entre equipes e
+\(\sigma^2_e\) é a variância dentro das equipes/temporadas.
+
+\subsection*{Resultado}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item ICC \(= 0{,}0223 = 2{,}2\%\).
+  \item Variância entre: \(0{,}0039\).
+  \item Variância dentro: \(0{,}1702\).
+  \item \(97{,}8\%\) dentro.
+  \item 240 equipe-temporadas; 36 clubes.
+\end{itemize}
+
+\subsection*{O que significa}
+
+Apenas 2,2\% da variância da vantagem por equipe-temporada está \textbf{entre
+equipes}. A maior parte é variação equipe-temporada. A vantagem é
+predominantemente um fenômeno da liga; a decomposição \emph{não} permite
+afirmar que seja um traço permanente de clube.
+
+\begin{naoprove}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item Não significa ``2,2\% dos clubes têm vantagem''.
+  \item Não é um ranking de clubes.
+  \item Não estima parâmetros por clube.
+  \item Um modelo hierárquico seria necessário para separar efeito persistente
+  de ruído.
+\end{itemize}
+\end{naoprove}
+
+\begin{fala}
+``O ICC é a razão entre a variância entre equipes e a variância total. Deu
+2,2\%, então o componente entre clubes é pequeno; a maior parte é variação
+equipe-temporada. Isso não permite rankear clubes; para isso seria preciso um
+modelo hierárquico.''
+\end{fala}
+
+\section{DiD de cartões e pênaltis (opcional)}
+
+\subsection*{Fórmula}
+
+\begin{equation}
+  D_{ijt} = \beta_0 + \beta_1\, Post_t + \alpha_i + \alpha_j
+  + \varepsilon_{ijt},
+\end{equation}
+em que \(D_{ijt}\) é a diferença de cartões amarelos casa\(-\)fora,
+\(Post_t = 1\) para 2020, e \(\alpha_i\), \(\alpha_j\) são efeitos fixos de
+mandante e visitante.
+
+O coeficiente \(\beta_1\) é a estimativa de diferenças em diferenças: mede a
+mudança adicional da diferença casa--fora em 2020, relativamente a 2019, sob a
+hipótese de tendências paralelas. A amostra é restrita a 2019--2020
+(\(n = 760\)); a leitura causal exige essa hipótese, que não é testada aqui.
+
+\subsection*{Resultado}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item Cartões: \(\beta_1 = +0{,}35\) (EP \(0{,}190\); IC \(-0{,}03\) a
+  \(+0{,}72\); \(n = 760\)).
+  \item Pênaltis convertidos: \(+0{,}05\) (EP \(0{,}052\); IC \(-0{,}06\) a
+  \(+0{,}15\)).
+  \item O IC inclui zero; leitura sugestiva, não conclusiva.
+  \item 2020 mistura pandemia, calendário, protocolos e VAR.
+\end{itemize}
+
+\begin{naoprove}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item Não prova viés de arbitragem.
+  \item Não isola o efeito da torcida.
+  \item Pênaltis: só convertidos; sem marcados/perdidos.
+\end{itemize}
+\end{naoprove}
+
+\begin{fala}
+``O DiD compara a diferença casa\(-\)fora em 2020 com a de 2019, controlando
+efeitos fixos de equipe. O ponto é \(+0{,}35\), mas o IC inclui zero e 2020 é
+um conjunto de tratamentos. É um exercício descritivo, não um teste causal.''
+\end{fala}
+
+\section{Bootstrap e Spearman}
+
+\subsection*{Bootstrap}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item Reamostra partidas com reposição para estimar a incerteza.
+  \item IC percentil \(2{,}5\%\)--\(97{,}5\%\).
+  \item Para a diferença pré/pós, reamostra \textbf{temporadas inteiras} dentro
+  de cada período (cluster bootstrap), porque a unidade do corte é a temporada.
+  \item 4.000 reamostragens para o IC geral; 5.000 para a diferença.
+  \item Os intervalos anuais são descritivos: não corrigem a dependência entre
+  partidas das mesmas equipes na temporada.
+\end{itemize}
+
+\begin{fala}
+``O bootstrap responde `quanto esse número varia se eu reamostrar os dados?'.
+Para a mudança, reamostro temporadas, não partidas soltas, porque a dependência
+dentro da temporada é o que importa.''
+\end{fala}
+
+\subsection*{Spearman}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item Correlação entre ranks; mede associação monotônica.
+  \item Público \(\times\) vantagem: \(0{,}08\) (fraca).
+  \item Público \(\times\) pontos: \(0{,}41\) (forte/moderada).
+  \item Excluindo 30 zeros esparsos: \(0{,}08\) e \(0{,}39\).
+  \item Não é causal; público é endógeno.
+\end{itemize}
+
+\begin{fala}
+``Spearman é uma correlação de ranks. O público tem associação fraca com a
+vantagem e forte com a força do clube, então ele separa clubes grandes de
+pequenos, mas não explica a vantagem dentro do clube.''
+\end{fala}
+
+\section{Como explicar cada fórmula em três frases}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=3pt]
+  \item \textbf{Pollard:} ``É a fração dos pontos que ficou com o mandante.
+  50\% é neutro. 63\% é a parcela de pontos, não de vitórias.''
+  \item \textbf{Mudança:} ``Estimamos duas médias, antes e depois de um corte.
+  O corte que minimiza o erro é 2019. A diferença é 4,0 p.p.; a data é
+  imprecisa e não é causal.''
+  \item \textbf{Poisson:} ``Gols são contagens; modelamos o log da média.
+  Ataque, defesa e temporada entram como efeitos; a casa é um parâmetro
+  separado. \(\exp(\beta)\) dá o efeito multiplicativo.''
+  \item \textbf{ICC:} ``É a variância entre equipes dividida pela variância
+  total. 2,2\% é pequeno; a vantagem é da liga, não um traço de clube.''
+  \item \textbf{DiD:} ``Compara a mudança de 2019 para 2020 com efeitos fixos
+  de equipe. O ponto é \(+0{,}35\), mas o IC inclui zero; é sugestivo, não
+  causal.''
+\end{enumerate}
+
+\section{Perguntas de banca sobre a matemática}
+
+\qa{1. Por que não usar média de gols em vez de Poisson?}
+Porque a média mistura qualidade das equipes, defesa do adversário, temporada e
+mando. O Poisson separa esses componentes.
+
+\qa{2. O que é \(\lambda\)?}
+É o número esperado de gols. O modelo estima \(\log \lambda\) como função de
+ataque, defesa, temporada e casa.
+
+\qa{3. O que é \(\exp(\beta)\)?}
+É o efeito multiplicativo. Se o coeficiente de casa é \(\gamma = 0{,}448\),
+então \(\exp(0{,}448) = 1{,}565\), ou \(+56{,}5\%\).
+
+\qa{4. Por que a equipe de referência?}
+Porque ataque e defesa só são identificados relativos. A referência fixa a
+escala; os demais são diferenças.
+
+\qa{5. Por que erros cluster por partida?}
+Porque os dois placares da mesma partida são correlacionados. O cluster
+absorve essa dependência.
+
+\qa{6. O que é dispersão de Pearson?}
+Uma medida de ajuste do Poisson:
+\(\phi = \frac{1}{n-p}\sum (y_k-\hat{\lambda}_k)^2/\hat{\lambda}_k\).
+\(0{,}925\) é próxima de 1; não há evidência de superdispersão.
+
+\qa{7. Por que não binomial negativa?}
+Porque a dispersão está próxima de 1. Se fosse maior, a binomial negativa
+seria mais adequada.
+
+\qa{8. Por que não Dixon--Coles?}
+Porque o foco é o parâmetro de casa, não a previsão exata de placar. A correção
+de placares baixos é uma extensão.
+
+\qa{9. O que é o ICC?}
+A razão entre a variância entre equipes e a variância total. 2,2\% significa
+que o componente entre clubes é pequeno.
+
+\qa{10. O que é o DiD?}
+Diferenças em diferenças: compara a mudança de um grupo tratado com a mudança
+de um grupo de comparação. Aqui, 2020 vs.\ 2019, com efeitos fixos de equipe.
+É descritivo.
+
+\qa{11. O que é bootstrap por cluster?}
+Reamostrar temporadas inteiras, não partidas soltas, para preservar a
+dependência dentro da temporada.
+
+\qa{12. Por que 2019 e não 2020?}
+Porque 2019 minimiza o SSE. 2020 tem SSE maior. Mas o ano é impreciso e
+coincide com o VAR; não é causal.
+
+\qa{13. O que é Spearman?}
+Correlação de ranks; mede associação monotônica. \(0{,}08\) é fraca;
+\(0{,}41\) é forte/moderada.
+
+\qa{14. Você derivou o IRLS?}
+Não. Estimei por máxima verossimilhança via IRLS, que é o método implementado
+no script. A interpretação dos coeficientes não exige derivar o otimizador.
+
+\qa{15. Como você sabe que o modelo está bem ajustado?}
+Dispersão de Pearson próxima de 1, erros cluster-robustos e a comparação com o
+resultado descritivo. O modelo não é usado para prever placares.
+
+\section{O que cortar da apresentação}
+
+\begin{naoprove}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item A tabela completa de 12 temporadas no palco.
+  \item Os 84 parâmetros.
+  \item A derivação do IRLS.
+  \item A fórmula da covariância cluster.
+  \item A teoria do bootstrap.
+  \item Os detalhes de cartões/pênaltis.
+  \item A literatura além de uma lâmina.
+\end{itemize}
+\end{naoprove}
+
+\begin{fala}
+\textbf{Mantenha no palco:} Pollard, mudança de nível, Poisson e ICC.\\
+\textbf{Backup:} DiD, bootstrap, Spearman, tabelas.
+\end{fala}
+
+\section{Treino de lousa (5 derivações)}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=3pt]
+  \item Calcule o Pollard de 5 vitórias, 3 empates e 2 derrotas do mandante.
+  \item Explique por que \(\exp(0{,}448) - 1 = 56{,}5\%\).
+  \item Explique por que \(\exp(-0{,}128) - 1 = -12{,}0\%\).
+  \item Calcule o ICC com \(\sigma^2_u = 0{,}0039\) e
+  \(\sigma^2_e = 0{,}1702\).
+  \item Explique a diferença entre ``queda de 4,0 p.p.'' e ``queda de 12,0\%''.
+\end{enumerate}
+
+\begin{tcolorbox}[enhanced, breakable, colback=black!2, colframe=black!25,
+  boxrule=0.4pt, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Gabarito rápido}, fonttitle=\small,
+  colbacktitle=black!25, coltitle=white]
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item \(P_H = 18\), \(P_A = 9\), Pollard \(= 66{,}7\%\).
+  \item \(e^{0{,}448} = 1{,}565\); o mandante tem 56,5\% mais gols esperados
+  que o visitante, condicionais a ataque, defesa e temporada.
+  \item \(e^{-0{,}128} = 0{,}880\); o multiplicador cai 12,0\%.
+  \item \(0{,}0039/(0{,}0039+0{,}1702) = 0{,}0224 \approx 2{,}2\%\).
+  \item 4,0 p.p. é a diferença entre 65,0\% e 61,0\%; 12,0\% é a queda do
+  multiplicador de gols do mandante, outro objeto.
+\end{enumerate}
+\end{tcolorbox}
+
+Se você conseguir fazer essas cinco sem olhar, a parte matemática da defesa
+está coberta.
+
+\section{Checklist final}
+
+\begin{itemize}[label=\(\square\),leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item Sei escrever a fórmula do Pollard e dar um exemplo.
+  \item Sei explicar por que 50\% é neutralidade.
+  \item Sei explicar o modelo de mudança e por que 2019.
+  \item Sei escrever as duas equações do Poisson.
+  \item Sei explicar ataque, defesa e equipe de referência.
+  \item Sei interpretar \(\exp(\beta)\).
+  \item Sei diferenciar 4,0 p.p.\ de 12,0\%.
+  \item Sei explicar o ICC e o que ele não significa.
+  \item Sei explicar o DiD em uma frase.
+  \item Sei explicar bootstrap por cluster.
+  \item Sei dizer ``não derivei o IRLS'' sem perder a defesa.
+\end{itemize}
+
+\end{document}

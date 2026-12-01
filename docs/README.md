@@ -17,7 +17,7 @@ o Markdown permanece como texto de trabalho.
 - [`defesa/guia_estudo_banca.md`](defesa/guia_estudo_banca.md) — guia completo de estudo da banca.
 - [`defesa/guia_banca_essencial.md`](defesa/guia_banca_essencial.md) — versão essencial de 2 páginas.
 - [`defesa/cartao_formulas.md`](defesa/cartao_formulas.md) — cartão de fórmulas de 1 página.
-- [`defesa/matematica_para_defesa.md`](defesa/matematica_para_defesa.md) — fórmulas e métodos para a arguição.
+- [`defesa/matematica_para_defesa.md`](defesa/matematica_para_defesa.md) — fórmulas e métodos para a arguição; o PDF final é renderizado de [`defesa/matematica_para_defesa.tex`](defesa/matematica_para_defesa.tex).
 - [`defesa/contas_poisson.md`](defesa/contas_poisson.md) — contas passo a passo do Poisson, dos gols brutos aos coeficientes.
 - [`defesa/modelo_poisson_latex.pdf`](defesa/modelo_poisson_latex.pdf) — seção 3.3 com as fórmulas renderizadas em LaTeX.
 
