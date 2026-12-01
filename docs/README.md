@@ -19,6 +19,7 @@ o Markdown permanece como texto de trabalho.
 - [`defesa/cartao_formulas.md`](defesa/cartao_formulas.md) — cartão de fórmulas de 1 página.
 - [`defesa/matematica_para_defesa.md`](defesa/matematica_para_defesa.md) — fórmulas e métodos para a arguição; o PDF final é renderizado de [`defesa/matematica_para_defesa.tex`](defesa/matematica_para_defesa.tex).
 - [`defesa/contas_poisson.md`](defesa/contas_poisson.md) — contas passo a passo do Poisson, dos gols brutos aos coeficientes.
+- [`defesa/ataque_defesa_passo_a_passo.tex`](defesa/ataque_defesa_passo_a_passo.tex) — ataque, defesa e gols esperados com a matriz, o escore, o IRLS e um jogo real (PDF em LaTeX).
 - [`defesa/modelo_poisson_latex.pdf`](defesa/modelo_poisson_latex.pdf) — seção 3.3 com as fórmulas renderizadas em LaTeX.
 
 ## Dados e validação

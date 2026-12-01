@@ -2,6 +2,8 @@
 
 **Objetivo:** mostrar de onde vêm os números **1,611** (ataque do Palmeiras) e **0,692** (defesa do Corinthians) a partir dos gols brutos.
 
+> **Versão detalhada e corrigida:** `ataque_defesa_passo_a_passo.pdf` refaz esta conta com a matriz completa, as equações de escore, o IRLS e um jogo real de 2024.
+
 ## 1. O dado bruto
 
 A base tem **4.559 partidas** da Série A, de 2013 a 2024. Cada partida tem mandante, visitante e gols.
@@ -86,7 +88,7 @@ Uma partida isolada tem muito ruído. O coeficiente não vem de um jogo: vem de 
 
 ## 3. O ataque do Palmeiras
 
-O Palmeiras atacou em **209 partidas** e marcou **641 gols**.
+O Palmeiras atacou em **418 partidas** (2014–2024; em 2013 estava na Série B) e marcou **641 gols**.
 
 No modelo ajustado, o coeficiente é `a_Palmeiras = 0,4770`. Mas de onde vem esse número?
 
@@ -205,7 +207,7 @@ O IRLS é o algoritmo que atualiza os 84 coeficientes até que, para cada equipe
 
 ## 7. O que isso não é
 
-- **Não é a média de gols.** A média bruta do Palmeiras é `641/209 = 3,07`; o coeficiente é o multiplicador **ajustado** pelo adversário, mando e temporada.
+- **Não é a média de gols.** A média bruta do Palmeiras é `641/418 = 1,533`; o coeficiente é o multiplicador **ajustado** pelo adversário, mando e temporada.
 - **Não é um ranking absoluto.** Os valores são relativos à equipe de referência América-MG (`a = d = 0`). Outra referência mudaria a escala, não as diferenças.
 - **Não é causal.** O modelo descreve associações condicionais; não identifica a causa da vantagem.
 - **Não prevê o placar.** Estima a taxa esperada de gols.

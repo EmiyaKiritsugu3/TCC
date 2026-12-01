@@ -1,0 +1,795 @@
+% Ataque, defesa e gols esperados — a conta passo a passo
+% Fonte canônica do PDF final.
+%
+% Compilação:
+%   python3 scripts/build_defesa_latex.py
+% ou:
+%   tectonic -X compile ataque_defesa_passo_a_passo.tex
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm,top=2.6cm,bottom=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=endash,
+  justification=justified,
+  singlelinecheck=false
+}
+
+\definecolor{verde}{HTML}{0B6B4F}
+\definecolor{verdeclaro}{HTML}{EAF4EF}
+\definecolor{ambar}{HTML}{8A5A00}
+\definecolor{vermelho}{HTML}{9B2C2C}
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{cinza}{HTML}{5B665F}
+
+\newtcolorbox{ideia}{
+  enhanced, breakable,
+  colback=verde!4, colframe=verde,
+  colbacktitle=verde, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Ideia central}, fonttitle=\small
+}
+
+\newtcolorbox{conta}{
+  enhanced, breakable,
+  colback=black!2, colframe=black!35,
+  colbacktitle=black!35, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries A conta}, fonttitle=\small
+}
+
+\newtcolorbox{cuidado}{
+  enhanced, breakable,
+  colback=ambar!4, colframe=ambar!80,
+  colbacktitle=ambar!80, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Cuidado}, fonttitle=\small
+}
+
+\newtcolorbox{resultado}{
+  enhanced, breakable,
+  colback=azul!4, colframe=azul!75,
+  colbacktitle=azul!75, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Resultado}, fonttitle=\small
+}
+
+\newtcolorbox{erro}{
+  enhanced, breakable,
+  colback=vermelho!3, colframe=vermelho!70,
+  colbacktitle=vermelho!70, coltitle=white,
+  boxrule=0.5pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\bfseries Erro comum}, fonttitle=\small
+}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{verde}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.55em}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{verde!85!black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1em}{0.35em}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{cinza}Ataque, defesa e gols esperados}
+\fancyhead[R]{\small\color{cinza}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+  {\color{verde}\rule{\textwidth}{1.2pt}}\\[0.7em]
+  {\LARGE\bfseries Ataque, defesa e gols esperados\par}
+  \vspace{0.45em}
+  {\large A conta passo a passo do modelo de Poisson
+  (Série A, 2013--2024)\par}
+  \vspace{0.7em}
+  {\small\color{cinza}Guia de estudo \textperiodcentered{} versão LaTeX
+  \textperiodcentered{} 30 de novembro de 2026\par}
+  \vspace{0.7em}
+  {\color{verde}\rule{\textwidth}{1.2pt}}
+\end{center}
+
+\vspace{0.6em}
+
+\begin{tcolorbox}[enhanced, colback=verde!3, colframe=verde!60,
+  boxrule=0.5pt, arc=2pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
+\textbf{As três perguntas deste guia.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=3pt]
+  \item De onde vem o número \(a_i\), o ataque de uma equipe?
+  \item De onde vem o número \(d_j\), a defesa de uma equipe?
+  \item De onde vem o \(\lambda\), o número esperado de gols de uma partida?
+\end{enumerate}
+A resposta curta: \(a_i\) e \(d_j\) são os valores que fazem os gols
+\emph{observados} de cada equipe coincidirem com os gols \emph{esperados} pelo
+modelo; \(\lambda\) é o produto de seis fatores. O resto do guia mostra cada
+passo com os números reais do ajuste.
+\end{tcolorbox}
+
+\section{O dado: de partidas para linhas}
+
+A base tem \textbf{4.559 partidas} da Série A, de 2013 a 2024. O modelo não
+trabalha com o placar como um par; ele transforma cada partida em \textbf{duas
+linhas}: uma para os gols do mandante e outra para os gols do visitante. São
+\(2 \times 4.559 = 9.118\) observações.
+
+Exemplo real, Palmeiras \(2 \times 0\) Corinthians, em 1º de julho de 2024:
+
+\begin{table}[htbp]
+\centering
+\caption{As duas linhas da partida Palmeiras \(\times\) Corinthians (2024).}
+\label{tab:linhas}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Linha & \(y\) & Ataque & Defesa & Casa & Pós-2019 & Temporada \\
+\midrule
+Mandante & 2 & Palmeiras & Corinthians & 1 & 1 & 2024 \\
+Visitante & 0 & Corinthians & Palmeiras & 0 & 0 & 2024 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cada linha entra na matriz de desenho \(X\) com poucas colunas diferentes de
+zero. Para esta partida:
+
+\begin{table}[htbp]
+\centering
+\caption{Entradas não nulas da matriz \(X\) para as duas linhas.}
+\label{tab:X}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Coluna & Mandante & Visitante \\
+\midrule
+\texttt{intercepto} & \(+1\) & \(+1\) \\
+\texttt{casa} & \(+1\) & \(0\) \\
+\texttt{casa\_pos2019} & \(+1\) & \(0\) \\
+\texttt{ataque\_Palmeiras} & \(+1\) & \(0\) \\
+\texttt{defesa\_Corinthians} & \(-1\) & \(0\) \\
+\texttt{ataque\_Corinthians} & \(0\) & \(+1\) \\
+\texttt{defesa\_Palmeiras} & \(0\) & \(-1\) \\
+\texttt{temporada\_2024} & \(+1\) & \(+1\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+São 84 colunas no total:
+\[
+\underbrace{1}_{\mu}
++ \underbrace{1}_{\gamma}
++ \underbrace{1}_{\delta}
++ \underbrace{35}_{a_i}
++ \underbrace{35}_{d_j}
++ \underbrace{11}_{\theta_t}
+= 84.
+\]
+O America-MG, primeira equipe em ordem alfabética, é a referência: ele não tem
+coluna de ataque nem de defesa, e seus efeitos são fixados em zero. A temporada
+de referência é 2013, que também não tem coluna.
+
+\section{A equação e a forma multiplicativa}
+
+Para o mandante \(i\) contra o visitante \(j\) na temporada \(t\):
+\begin{align}
+  \log \lambda^{H}_{ijt} &= \mu + a_i - d_j + \gamma
+    + \delta \cdot \mathbf{1}(t \ge 2019) + \theta_t, \\
+  \log \lambda^{A}_{ijt} &= \mu + a_j - d_i + \theta_t.
+\end{align}
+
+Cada símbolo:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
+  \item \(\mu\): nível base da liga, na equipe e temporada de referência.
+  \item \(a_i\): ataque da equipe \(i\), relativo à referência.
+  \item \(d_j\): defesa da equipe \(j\); entra com sinal negativo porque uma
+  defesa melhor reduz o \(\lambda\) do adversário.
+  \item \(\gamma\): vantagem de casa antes de 2019.
+  \item \(\delta\): mudança da vantagem de casa a partir de 2019.
+  \item \(\theta_t\): efeito da temporada \(t\), comum aos dois lados.
+\end{itemize}
+
+Como o modelo é log-linear, aplicar \(\exp\) transforma a soma em produto:
+\begin{equation}
+  \lambda^{H}_{ijt} =
+  \underbrace{e^{\mu}}_{\text{nível}}
+  \cdot \underbrace{e^{a_i}}_{\text{ataque}}
+  \cdot \underbrace{e^{-d_j}}_{\text{defesa do adversário}}
+  \cdot \underbrace{e^{\gamma}}_{\text{casa}}
+  \cdot \underbrace{e^{\delta\cdot\mathbf{1}(t\ge2019)}}_{\text{pós-2019}}
+  \cdot \underbrace{e^{\theta_t}}_{\text{temporada}}.
+\end{equation}
+Cada fator é um \textbf{multiplicador}. Um coeficiente zero vira multiplicador
+1, ou seja, nenhum efeito. Isso é o que permite ler ``61\% mais gols'' sem
+precisar pensar em log.
+
+\begin{ideia}
+O log existe por duas razões. Primeiro, garante que \(\lambda\) seja positivo:
+\(e^{\eta} > 0\) para qualquer \(\eta\). Segundo, transforma efeitos que se
+multiplicam em efeitos que se somam; é por isso que os coeficientes podem ser
+lidos como ``adições'' no expoente e como ``multiplicações'' nos gols.
+\end{ideia}
+
+\section{A verossimilhança: por que ``observado = esperado''}
+
+Para uma linha com gols observados \(y_k\), o modelo diz que
+\[
+Y_k \sim \mathrm{Poisson}(\lambda_k),
+\qquad
+\Pr(Y_k = y_k) = e^{-\lambda_k}\frac{\lambda_k^{y_k}}{y_k!}.
+\]
+A verossimilhança de todas as 9.118 linhas é o produto dessas probabilidades.
+Como o produto é inconveniente, usa-se o log:
+\begin{equation}
+  \ell(\beta) = \sum_{k=1}^{n}
+  \left[ y_k \eta_k - e^{\eta_k} - \log(y_k!) \right],
+  \qquad \eta_k = x_k'\beta.
+\end{equation}
+
+Maximizar \(\ell\) é igualar a zero a derivada em cada coeficiente:
+\begin{equation}
+  \frac{\partial \ell}{\partial \beta_m}
+  = \sum_{k=1}^{n} (y_k - \lambda_k)\, x_{km} = 0,
+  \qquad m = 1,\dots,84.
+\end{equation}
+O termo \(x_{km}\) é o que dá sentido a cada equação. A
+Tabela~\ref{tab:escore} traduz as 84 derivadas.
+
+\begin{table}[htbp]
+\centering
+\caption{O que cada coluna da matriz obriga o modelo a igualar.}
+\label{tab:escore}
+\small
+\begin{tabular}{@{}p{2.4cm}p{2.9cm}p{4.7cm}p{4.2cm}@{}}
+\toprule
+Coluna & Sinal em \(X\) & Equação de escore & Leitura \\
+\midrule
+\(\mu\) & \(+1\) (todas) & \(\sum_k y_k = \sum_k \lambda_k\) &
+Total de gols observados \(=\) total esperado \\
+\(a_i\) & \(+1\) (ataque) & \(\sum_{i\text{ ataca}} y =
+\sum_{i\text{ ataca}} \lambda\) & Gols marcados por \(i\) \(=\)
+esperados \\
+\(d_j\) & \(-1\) (defesa) & \(\sum_{j\text{ defende}} y =
+\sum_{j\text{ defende}} \lambda\) & Gols sofridos por \(j\) \(=\)
+esperados \\
+\(\gamma\) & \(+1\) (casa) & \(\sum_{\text{casa}} y =
+\sum_{\text{casa}} \lambda\) & Gols dos mandantes \(=\)
+esperados \\
+\(\delta\) & \(+1\) (casa, pós) & \(\sum_{\text{casa, pós}} y =
+\sum_{\text{casa, pós}} \lambda\) & Gols dos mandantes no novo regime \\
+\(\theta_t\) & \(+1\) (temporada) & \(\sum_{t} y =
+\sum_{t} \lambda\) & Total da temporada \(t\) \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.35em}
+\begin{minipage}{\textwidth}
+\footnotesize\raggedright
+Nota: as identidades valem para as 35 equipes com coluna de ataque e defesa. A
+equipe de referência não tem essas colunas; seu nível é absorvido por \(\mu\).
+\end{minipage}
+\end{table}
+
+\begin{ideia}
+Os coeficientes não são escolhidos por uma fórmula fechada nem por julgamento.
+Eles são a solução de um sistema em que \textbf{cada equipe marca exatamente o
+que o modelo espera que ela marque}, e \textbf{cada equipe sofre exatamente o
+que o modelo espera que ela sofra}, dadas as outras equipes, o mando e a
+temporada. O ataque do Palmeiras é o número que fecha a conta dos 641 gols
+dele; a defesa do Corinthians é o número que fecha a conta dos 435 gols
+sofridos.
+\end{ideia}
+
+\section{Como o sistema é resolvido: o IRLS}
+
+As equações da seção anterior não são lineares em \(\beta\), porque
+\(\lambda_k = e^{x_k'\beta}\). O IRLS resolve o sistema por aproximações
+sucessivas. Em cada iteração:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item calcula \(\eta = X\beta\) e \(\lambda = e^{\eta}\);
+  \item monta os pesos \(w_k = \lambda_k\);
+  \item monta a resposta de trabalho
+  \(z_k = \eta_k + \dfrac{y_k - \lambda_k}{\lambda_k}\);
+  \item resolve o mínimos quadrados ponderado
+  \(\beta^{\text{novo}} = (X'WX)^{-1}X'Wz\).
+\end{enumerate}
+
+A atualização é a mesma coisa que dar um passo de Newton--Raphson usando a
+matriz de informação de Fisher:
+\[
+\beta^{\text{novo}}
+= \beta + (X'WX)^{-1}X'(y-\lambda).
+\]
+O critério de parada é \(\max_m |\beta_m^{\text{novo}} - \beta_m| < 10^{-9}\).
+O ajuste parte de \(\beta = 0\), exceto \(\mu = \log(\bar y)\), e converge em
+cinco atualizações.
+
+\begin{cuidado}
+O IRLS não é um ``modelo diferente''. Ele é apenas o algoritmo numérico que
+encontra a máxima verossimilhança poissoniana. Se você disser ``estimei por
+máxima verossimilhança via IRLS'', está dizendo a mesma coisa em duas camadas:
+o alvo é a verossimilhança; o método é o IRLS.
+\end{cuidado}
+
+\section{De onde vem o ataque do Palmeiras}
+
+O Palmeiras disputou \textbf{418 partidas} no recorte (2014--2024; em 2013
+estava na Série B) e marcou \textbf{641 gols}. O coeficiente estimado é
+\[
+a_{\text{Palmeiras}} = 0{,}477049
+\qquad\Longrightarrow\qquad
+e^{a_{\text{Palmeiras}}} = 1{,}611313.
+\]
+
+De onde vem esse 0,477049? A equação de escore do ataque diz
+\[
+\sum_{\text{Palmeiras ataca}} y
+=
+\sum_{\text{Palmeiras ataca}} \lambda.
+\]
+Se \textbf{congelarmos} todos os outros coeficientes e forçarmos
+\(a_{\text{Palmeiras}} = 0\), a soma dos gols esperados nas 418 partidas fica
+\[
+\text{base sem } a = 397{,}812266.
+\]
+Como \(\lambda = e^{a}\times(\text{base sem } a)\), a equação vira
+\[
+641 = e^{a_{\text{Palmeiras}}} \times 397{,}812266.
+\]
+Logo
+\[
+e^{a_{\text{Palmeiras}}}
+= \frac{641}{397{,}812266}
+= 1{,}611313,
+\qquad
+a_{\text{Palmeiras}}
+= \ln(1{,}611313)
+= 0{,}477049.
+\]
+
+\begin{conta}
+\[
+\begin{aligned}
+\text{gols observados} &= 641,\\
+\text{gols esperados com } a=0 &= 397{,}812266,\\
+\text{razão} &= 641 / 397{,}812266 = 1{,}611313,\\
+\ln(1{,}611313) &= 0{,}477049,\\
+e^{0{,}477049}\times 397{,}812266 &= 641{,}000.
+\end{aligned}
+\]
+\end{conta}
+
+\begin{resultado}
+O ataque do Palmeiras vale \textbf{1,611}: contra a mesma defesa, no mesmo
+mando e na mesma temporada, ele marca 61,1\% mais gols que a equipe de
+referência (America-MG). O número não é a média bruta: a média bruta é
+\(641/418 = 1{,}533\) gol por jogo, e ela mistura adversários, mando e
+temporada.
+\end{resultado}
+
+A mesma conta para outras equipes:
+
+\begin{table}[htbp]
+\centering
+\caption{Ataques estimados: observado, base e coeficiente.}
+\label{tab:ataques}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Equipe & Jogos & Gols & Base sem \(a\) & \(e^{a}\) & \(a=\ln(e^a)\) \\
+\midrule
+Palmeiras & 418 & 641 & 397,812 & 1,611313 & 0,477049 \\
+Flamengo & 456 & 694 & 434,494 & 1,597260 & 0,468290 \\
+Corinthians & 456 & 551 & 437,202 & 1,260286 & 0,231339 \\
+Vasco & 304 & 319 & 289,608 & 1,101487 & 0,096661 \\
+Portuguesa & 38 & 50 & 37,891 & 1,319578 & 0,277312 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.35em}
+\begin{minipage}{\textwidth}
+\footnotesize\raggedright
+Nota: a base é a soma dos gols esperados com \(a=0\), mantendo todos os outros
+coeficientes. Fonte: \texttt{analyze\_models.py} e
+\texttt{figuras/tab\_ataque\_defesa.csv}.
+\end{minipage}
+\end{table}
+
+\section{De onde vem a defesa do Corinthians}
+
+O Corinthians disputou \textbf{456 partidas} e sofreu \textbf{435 gols}. O
+coeficiente estimado é
+\[
+d_{\text{Corinthians}} = 0{,}368581
+\qquad\Longrightarrow\qquad
+e^{-d_{\text{Corinthians}}} = 0{,}691715.
+\]
+
+A equação de escore da defesa diz
+\[
+\sum_{\text{Corinthians defende}} y
+=
+\sum_{\text{Corinthians defende}} \lambda.
+\]
+Com \(d_{\text{Corinthians}} = 0\) e todos os outros coeficientes fixos, a soma
+dos gols esperados sofridos é
+\[
+\text{base sem } d = 628{,}871646.
+\]
+Como \(\lambda = e^{-d}\times(\text{base sem } d)\),
+\[
+435 = e^{-d_{\text{Corinthians}}} \times 628{,}871646,
+\]
+\[
+e^{-d_{\text{Corinthians}}}
+= \frac{435}{628{,}871646}
+= 0{,}691715,
+\qquad
+d_{\text{Corinthians}}
+= -\ln(0{,}691715)
+= 0{,}368581.
+\]
+
+\begin{conta}
+\[
+\begin{aligned}
+\text{gols sofridos} &= 435,\\
+\text{gols esperados com } d=0 &= 628{,}871646,\\
+\text{razão} &= 435 / 628{,}871646 = 0{,}691715,\\
+-\ln(0{,}691715) &= 0{,}368581,\\
+e^{-0{,}368581}\times 628{,}871646 &= 435{,}000.
+\end{aligned}
+\]
+\end{conta}
+
+\begin{resultado}
+A defesa do Corinthians vale \textbf{0,692}: o adversário marca 30,8\% menos
+gols contra ele do que contra a defesa de referência, controlando ataque,
+mando e temporada. O sinal positivo de \(d\) indica boa defesa, porque na
+equação ele entra como \(-d\).
+\end{resultado}
+
+\begin{table}[htbp]
+\centering
+\caption{Defesas estimadas: sofrido, base e coeficiente.}
+\label{tab:defesas}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Equipe & Jogos & Sofridos & Base sem \(d\) & \(e^{-d}\) & \(d=-\ln(e^{-d})\) \\
+\midrule
+Corinthians & 456 & 435 & 628,872 & 0,691715 & 0,368581 \\
+Palmeiras & 418 & 418 & 568,290 & 0,735540 & 0,307150 \\
+Flamengo & 456 & 492 & 619,919 & 0,793652 & 0,231110 \\
+Portuguesa & 38 & 46 & 51,904 & 0,886256 & 0,120749 \\
+Vasco & 304 & 418 & 426,957 & 0,979021 & 0,021202 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{O jogo Palmeiras \(\times\) Corinthians (2024)}
+
+Agora que sabemos de onde vêm os coeficientes, vamos montar o \(\lambda\) da
+partida. Os valores ajustados são:
+
+\begin{table}[htbp]
+\centering
+\caption{Coeficientes usados na partida.}
+\label{tab:coefs}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Coeficiente & Valor \\
+\midrule
+\(\mu\) (intercepto) & \(-0{,}144070\) \\
+\(\gamma\) (casa) & \(+0{,}448195\) \\
+\(\delta\) (interação pós-2019) & \(-0{,}128154\) \\
+\(\theta_{2024}\) (temporada) & \(+0{,}092607\) \\
+\(a_{\text{Palmeiras}}\) & \(+0{,}477049\) \\
+\(d_{\text{Corinthians}}\) & \(+0{,}368581\) \\
+\(a_{\text{Corinthians}}\) & \(+0{,}231339\) \\
+\(d_{\text{Palmeiras}}\) & \(+0{,}307150\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gols esperados do Palmeiras}
+
+O Palmeiras joga em casa, em 2024, então a linha do mandante usa \(\gamma\) e
+\(\delta\):
+\[
+\eta_H = \mu + a_{\text{Palmeiras}} - d_{\text{Corinthians}}
++ \gamma + \delta + \theta_{2024}.
+\]
+Somando termo a termo:
+\[
+\begin{aligned}
+\eta_H
+&= -0{,}144070 + 0{,}477049 - 0{,}368581
++ 0{,}448195 - 0{,}128154 + 0{,}092607\\
+&= 0{,}377046.
+\end{aligned}
+\]
+Então
+\[
+\lambda_H = e^{0{,}377046} = 1{,}457973.
+\]
+
+A forma multiplicativa mostra de onde vem o número:
+\[
+\lambda_H =
+\underbrace{0{,}865827}_{e^{\mu}}
+\times \underbrace{1{,}611313}_{e^{a_{\text{Pal}}}}
+\times \underbrace{0{,}691715}_{e^{-d_{\text{Cor}}}}
+\times \underbrace{1{,}565485}_{e^{\gamma}}
+\times \underbrace{0{,}879718}_{e^{\delta}}
+\times \underbrace{1{,}097030}_{e^{\theta_{2024}}}
+= 1{,}457973.
+\]
+
+\subsection{Gols esperados do Corinthians}
+
+O visitante não recebe \(\gamma\) nem \(\delta\):
+\[
+\eta_A = \mu + a_{\text{Corinthians}} - d_{\text{Palmeiras}} + \theta_{2024}.
+\]
+Somando:
+\[
+\eta_A = -0{,}144070 + 0{,}231339 - 0{,}307150 + 0{,}092607
+= -0{,}127274.
+\]
+Logo
+\[
+\lambda_A = e^{-0{,}127274} = 0{,}880492.
+\]
+
+Na forma multiplicativa:
+\[
+\lambda_A =
+\underbrace{0{,}865827}_{e^{\mu}}
+\times \underbrace{1{,}260286}_{e^{a_{\text{Cor}}}}
+\times \underbrace{0{,}735540}_{e^{-d_{\text{Pal}}}}
+\times \underbrace{1{,}097030}_{e^{\theta_{2024}}}
+= 0{,}880492.
+\]
+
+\begin{resultado}
+O modelo esperava \textbf{1,458 gol} do Palmeiras e \textbf{0,880 gol} do
+Corinthians, num total de 2,338 gols. O jogo terminou 2--0. Os resíduos foram
+\(2 - 1{,}458 = +0{,}542\) e \(0 - 0{,}880 = -0{,}880\).
+\end{resultado}
+
+\begin{table}[htbp]
+\centering
+\caption{Placar observado, gols esperados e resíduos.}
+\label{tab:placar}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Observado & Esperado (\(\lambda\)) & Resíduo \\
+\midrule
+Palmeiras & 2 & 1,458 & \(+0{,}542\) \\
+Corinthians & 0 & 0,880 & \(-0{,}880\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\(\lambda\) não é o placar}
+
+Sob a Poisson, a probabilidade de um placar exato é o produto das duas
+probabilidades. Para 2--0:
+\[
+\Pr(2\text{--}0)
+= \underbrace{e^{-1{,}457973}\frac{1{,}457973^2}{2!}}_{0{,}2473}
+\times
+\underbrace{e^{-0{,}880492}}_{0{,}4146}
+= 0{,}1025.
+\]
+Ou seja: o modelo dava cerca de \textbf{10,3\%} de chance ao placar que
+aconteceu. Um 0--0 tinha 9,6\%. Isso mostra que \(\lambda\) é uma taxa, não
+uma previsão de placar; um jogo isolado tem muito ruído.
+
+\section{Por que os coeficientes mudam a cada iteração}
+
+O ataque do Palmeiras depende das defesas que ele enfrentou; a defesa do
+Corinthians depende dos ataques que enfrentou. Por isso o sistema é resolvido
+junto. No caminho até a convergência, os coeficientes da partida evoluem assim:
+
+\begin{table}[htbp]
+\centering
+\caption{Caminho do IRLS para os coeficientes da partida.}
+\label{tab:irls}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Iteração & \(\mu\) & \(\gamma\) & \(\delta\) & \(a_{\text{Pal}}\)
+& \(d_{\text{Cor}}\) \\
+\midrule
+0 & \(0{,}168740\) & \(0\) & \(0\) & \(0\) & \(0\) \\
+1 & \(-0{,}072505\) & \(0{,}437507\) & \(-0{,}117770\) & \(0{,}485853\)
+& \(0{,}359811\) \\
+2 & \(-0{,}141847\) & \(0{,}447655\) & \(-0{,}127623\) & \(0{,}477558\)
+& \(0{,}368158\) \\
+3 & \(-0{,}144068\) & \(0{,}448194\) & \(-0{,}128153\) & \(0{,}477050\)
+& \(0{,}368581\) \\
+4 & \(-0{,}144070\) & \(0{,}448195\) & \(-0{,}128154\) & \(0{,}477049\)
+& \(0{,}368581\) \\
+5 & \(-0{,}144070\) & \(0{,}448195\) & \(-0{,}128154\) & \(0{,}477049\)
+& \(0{,}368581\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A atualização para quando a mudança máxima entre duas iterações fica abaixo de
+\(10^{-9}\). No fim, as identidades da Seção~3 valem:
+
+\begin{table}[htbp]
+\centering
+\caption{Conferência final: observado \(=\) esperado.}
+\label{tab:conferencia}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Equipe & Gols marcados & Esperados & Gols sofridos & Esperados \\
+\midrule
+Palmeiras & 641 & 641,000 & 418 & 418,000 \\
+Corinthians & 551 & 551,000 & 435 & 435,000 \\
+America-MG & 176 & 176,000 & 263 & 263,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Referência: por que os números são relativos}
+
+Ataque e defesa não têm zero natural: o que importa é a diferença
+\(a_i - d_j\). Se trocássemos a referência do America-MG para o Flamengo, os
+coeficientes mudariam de escala, mas \(\lambda\) não mudaria. A transformação é
+\[
+a_i' = a_i - a_{R'},
+\qquad
+d_i' = d_i - d_{R'},
+\qquad
+\mu' = \mu + a_{R'} - d_{R'}.
+\]
+Com \(a_{\text{Flamengo}} = 0{,}468290\) e
+\(d_{\text{Flamengo}} = 0{,}231110\):
+\[
+\mu' = -0{,}144070 + 0{,}468290 - 0{,}231110 = 0{,}093110,
+\]
+\[
+a_{\text{Palmeiras}}' = 0{,}477049 - 0{,}468290 = 0{,}008759,
+\]
+\[
+d_{\text{Corinthians}}' = 0{,}368581 - 0{,}231110 = 0{,}137471.
+\]
+A soma que importa continua igual:
+\[
+\mu' + a_{\text{Palmeiras}}' - d_{\text{Corinthians}}'
+= 0{,}093110 + 0{,}008759 - 0{,}137471
+= -0{,}035602,
+\]
+que é exatamente \(\mu + a_{\text{Palmeiras}} - d_{\text{Corinthians}}\) com a
+referência antiga. Por isso a escolha do America-MG é arbitrária: ela fixa a
+escala, não o resultado.
+
+\begin{cuidado}
+Não interprete \(a_i\) como ``gols do time'' nem \(d_j\) como ``gols que ele
+sofre''. Eles são desvios relativos à referência, depois de controlar
+adversário, mando e temporada. A média bruta do Palmeiras é 1,533 gol por jogo;
+o coeficiente 0,477 é outra coisa.
+\end{cuidado}
+
+\section{Erros comuns}
+
+\begin{table}[htbp]
+\centering
+\caption{Frases que parecem certas, mas não são.}
+\label{tab:erros}
+\small
+\begin{tabular}{@{}p{6.4cm}p{8.6cm}@{}}
+\toprule
+Frase & O que é correto \\
+\midrule
+``O ataque é a média de gols da equipe.'' &
+O ataque é um multiplicador ajustado por adversário, mando e temporada; a
+média bruta mistura tudo isso. \\
+``Defesa positiva é defesa ruim.'' &
+Não: \(d\) entra como \(-d\), então \(d>0\) significa que o adversário marca
+menos. \\
+``\(\lambda\) é o placar que o modelo prevê.'' &
+\(\lambda\) é a taxa esperada; o placar é uma realização aleatória em torno
+dela. \\
+``O coeficiente vale para qualquer adversário.'' &
+Ele é condicional: a previsão usa também a defesa do adversário, o mando e a
+temporada. \\
+``A referência é a média da liga.'' &
+A referência é uma equipe arbitrária (America-MG), fixada em \(a=d=0\). \\
+``Os 84 coeficientes são independentes.'' &
+Eles são estimados em conjunto; cada um depende dos demais. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resumo em oito passos}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=3pt]
+  \item Cada partida vira duas linhas: gols do mandante e gols do visitante.
+  \item Cada linha tem um \(\eta = \mu + a_i - d_j + \gamma + \delta +
+  \theta_t\) (com os termos que se aplicam).
+  \item \(\lambda = e^{\eta}\) é o número esperado de gols daquela linha.
+  \item A verossimilhança poissoniana gera uma equação por coeficiente.
+  \item A equação do ataque iguala gols marcados observados e esperados.
+  \item A equação da defesa iguala gols sofridos observados e esperados.
+  \item O IRLS resolve as 84 equações ao mesmo tempo, até convergir.
+  \item Para prever um jogo, somam-se os coeficientes no expoente e aplica-se
+  \(\exp\); o resultado é \(\lambda\), não o placar.
+\end{enumerate}
+
+\section{Glossário e checklist}
+
+\begin{table}[htbp]
+\centering
+\caption{Símbolos usados no guia.}
+\label{tab:glossario}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Símbolo & Significado \\
+\midrule
+\(y_k\) & gols observados na linha \(k\) \\
+\(\eta_k\) & preditor linear da linha \(k\) \\
+\(\lambda_k\) & gols esperados da linha \(k\) \\
+\(\mu\) & intercepto (nível da referência) \\
+\(a_i\) & ataque da equipe \(i\) \\
+\(d_j\) & defesa da equipe \(j\) (entra como \(-d_j\)) \\
+\(\gamma\) & vantagem de casa antes de 2019 \\
+\(\delta\) & mudança da vantagem de casa pós-2019 \\
+\(\theta_t\) & efeito da temporada \(t\) \\
+\(\phi\) & dispersão de Pearson \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[label=\(\square\),leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item Sei explicar por que cada partida vira duas linhas.
+  \item Sei escrever \(\eta\) para mandante e visitante.
+  \item Sei dizer o que a equação de escore do ataque iguala.
+  \item Sei dizer o que a equação de escore da defesa iguala.
+  \item Sei calcular \(e^{a}=\) observado/base e \(a=\ln(e^a)\).
+  \item Sei calcular \(e^{-d}=\) sofrido/base e \(d=-\ln(e^{-d})\).
+  \item Sei montar o \(\lambda\) de um jogo com os seis fatores.
+  \item Sei explicar por que \(\lambda\) não é o placar.
+  \item Sei explicar por que a referência é arbitrária.
+\end{itemize}
+
+\end{document}
